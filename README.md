@@ -46,8 +46,9 @@
 
 ## 看得懂的歌曲手势谱
 
-谱库已放入三个新编简化伴奏示例。人声或哼唱负责旋律，手势负责伴奏；谱面标出左手数字、换和弦拍点，以及右手每一格的动作。每次开始先有一小节预备拍。
+谱库已放入四首新编简化伴奏。人声或哼唱负责旋律，手势负责伴奏；谱面标出左手数字、换和弦拍点，以及右手每一格的动作。每次开始先有一小节预备拍。
 
+- [旅行的意义：C调手势伴奏](docs/songbook/travel-is-meaningful.md) · [可导入 JSON](dist/songbook/travel-is-meaningful.json) · 72小节，主歌分解、副歌扫弦，器乐段简化编配
 - [小星星：四拍入门](docs/songbook/twinkle.md) · [可导入 JSON](dist/songbook/twinkle.json)
 - [两只老虎：八分分解](docs/songbook/frere-jacques.md) · [可导入 JSON](dist/songbook/frere-jacques.json)
 - [欢乐颂：流行扫弦](docs/songbook/ode-to-joy.md) · [可导入 JSON](dist/songbook/ode-to-joy.json)
