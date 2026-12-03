@@ -108,6 +108,7 @@ export class GestureController{
   constructor(){this.tracker=new HandRoleTracker();this.reset();}
   reset(){this.tracker.reset();this.history=[];this.locked=-1;this.armed=false;this.lastHit=-Infinity;this.openFrames=0;this.closeFrames=0;this.rightSeen=-Infinity;this.lastThumb=null;this.swipe=null;this.lastNow=-Infinity;this.suppressed=false;}
   syncChord(index){this.locked=index;this.history=[];}
+  disarmPerformance(){this.armed=false;this.openFrames=0;this.closeFrames=0;this.swipe=null;}
   update(landmarks,handedness,now,{swapped=false,mode='grip',worldLandmarks=[],aspect=1,sensitivity='standard',calibration=null,suppress=false}={}){
     if(now-this.lastNow>300){this.openFrames=0;this.closeFrames=0;this.armed=false;this.swipe=null;this.history=[];}
     if(this.suppressed!==suppress){this.openFrames=0;this.closeFrames=0;this.armed=false;this.swipe=null;this.history=[];this.suppressed=suppress;}

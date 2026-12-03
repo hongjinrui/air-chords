@@ -1,0 +1,4 @@
+interface:
+  display_name: "空气吉他手势谱"
+  short_description: "把歌曲和弦编成易读、可导入空气吉他的逐拍左右手动作谱"
+  default_prompt: "使用 $air-chords-score 为我指定的歌曲制作易读的手势伴奏谱，并输出 Markdown 和可导入 JSON。"

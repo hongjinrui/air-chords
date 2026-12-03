@@ -1,0 +1,77 @@
+{
+  "format": "air-chords-gesture-score",
+  "version": 1,
+  "title": "两只老虎 · 八分分解伴奏",
+  "song": "两只老虎 / Frère Jacques",
+  "attribution": "法国传统轮唱旋律；此处为新编简化伴奏，不含现代中文歌词。",
+  "sourceUrl": "https://en.wikipedia.org/wiki/Fr%C3%A8re_Jacques",
+  "meter": "4/4",
+  "bpm": 64,
+  "notes": [
+    "人声唱旋律，右手弹八分分解伴奏；这不是逐音旋律谱。",
+    "“拨低”在 C 和弦弹第5弦，在 G 和弦弹第6弦。",
+    "最后两小节：第1拍 C，第2拍 G，第3拍回到 C；先慢速练换和弦。"
+  ],
+  "bars": [
+    {
+      "chord": "C",
+      "pattern": "arp-8",
+      "section": "A"
+    },
+    {
+      "chord": "C",
+      "pattern": "arp-8",
+      "section": "A"
+    },
+    {
+      "chord": "C",
+      "pattern": "arp-8",
+      "section": "B"
+    },
+    {
+      "chord": "C",
+      "pattern": "arp-8",
+      "section": "B"
+    },
+    {
+      "chord": "C",
+      "pattern": "arp-8",
+      "section": "C"
+    },
+    {
+      "chord": "C",
+      "pattern": "arp-8",
+      "section": "C"
+    },
+    {
+      "chord": "C",
+      "pattern": "arp-8",
+      "section": "收尾",
+      "changes": [
+        {
+          "step": 2,
+          "chord": "G"
+        },
+        {
+          "step": 4,
+          "chord": "C"
+        }
+      ]
+    },
+    {
+      "chord": "C",
+      "pattern": "arp-8",
+      "section": "收尾",
+      "changes": [
+        {
+          "step": 2,
+          "chord": "G"
+        },
+        {
+          "step": 4,
+          "chord": "C"
+        }
+      ]
+    }
+  ]
+}

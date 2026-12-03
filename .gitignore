@@ -3,3 +3,6 @@
 node_modules/
 .openai/*.local.json
 *.tar.gz
+work/
+__pycache__/
+*.pyc

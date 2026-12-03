@@ -1,0 +1,11 @@
+{
+  "name": "air-chords",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "python run.py",
+    "export-contract": "node tools/export-contract.mjs"
+  }
+}

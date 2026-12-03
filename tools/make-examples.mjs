@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import {validateScore} from '../dist/scores.js';
+const root=new URL('../dist/songbook/',import.meta.url);fs.mkdirSync(root,{recursive:true});
+const bar=(chord,pattern,section,changes=[])=>({chord,pattern,section,...(changes.length?{changes}: {})});
+const half=chord=>[{step:4,chord}];
+const samples=[
+ {file:'twinkle.json',format:'air-chords-gesture-score',version:1,title:'小星星 · 四拍入门伴奏',song:'小星星 / Ah! vous dirai-je, maman',attribution:'法国传统旋律；此处为新编 C 大调简化伴奏，不含歌词与旋律转录。',sourceUrl:'https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2236',meter:'4/4',bpm:72,notes:['用人声或哼唱唱旋律，双手只负责伴奏。','每格是半拍。下扫只在标着“下”的格子发声，“—”让余音自然延续。','同一小节出现两个和弦时，第3拍换和弦；可提前半拍准备数字手势。'],bars:[bar('C','down-4','A'),bar('F','down-4','A',half('C')),bar('F','down-4','A',half('C')),bar('G','down-4','A',half('C')),bar('C','down-4','B',half('F')),bar('C','down-4','B',half('G')),bar('C','down-4','B',half('F')),bar('C','down-4','B',half('G')),bar('C','down-4','A 再现'),bar('F','down-4','A 再现',half('C')),bar('F','down-4','A 再现',half('C')),bar('G','down-4','收尾',half('C'))]},
+ {file:'frere-jacques.json',format:'air-chords-gesture-score',version:1,title:'两只老虎 · 八分分解伴奏',song:'两只老虎 / Frère Jacques',attribution:'法国传统轮唱旋律；此处为新编简化伴奏，不含现代中文歌词。',sourceUrl:'https://en.wikipedia.org/wiki/Fr%C3%A8re_Jacques',meter:'4/4',bpm:64,notes:['人声唱旋律，右手弹八分分解伴奏；这不是逐音旋律谱。','“拨低”在 C 和弦弹第5弦，在 G 和弦弹第6弦。','最后两小节：第1拍 C，第2拍 G，第3拍回到 C；先慢速练换和弦。'],bars:[...Array.from({length:6},(_,i)=>bar('C','arp-8',i<2?'A':i<4?'B':'C')),bar('C','arp-8','收尾',[{step:2,chord:'G'},{step:4,chord:'C'}]),bar('C','arp-8','收尾',[{step:2,chord:'G'},{step:4,chord:'C'}])]},
+ {file:'ode-to-joy.json',format:'air-chords-gesture-score',version:1,title:'欢乐颂 · 主题流行扫弦伴奏',song:'欢乐颂 / Ode to Joy',attribution:'贝多芬《第九交响曲》主题；此处为新编 C 大调16小节简化伴奏。',sourceUrl:'https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=528',meter:'4/4',bpm:66,notes:['这是主题的简化扫弦伴奏，旋律由人声或其他乐器演奏。','先把节奏念成“下、空、下上、空上、下上”，再开始换和弦。','可先在上方选择“四拍入门”熟悉和弦，再练本谱的流行八分。'],bars:['C','G','C','G','C','G','C','C','G','C','G','G','C','G','G','C'].map((chord,i)=>bar(chord,'pop-8',i<4?'A':i<8?'A 变化':i<12?'B':'收尾'))}
+];
+for(const sample of samples){const {file,...score}=sample,result=validateScore(score);if(!result.valid)throw new Error(file+': '+result.errors.join(';'));fs.writeFileSync(new URL(file,root),JSON.stringify(score,null,2)+'\n');}
+fs.writeFileSync(new URL('index.json',root),JSON.stringify(samples.map(s=>({file:s.file,title:s.title})),null,2)+'\n');console.log('Wrote and validated three beginner accompaniment scores.');

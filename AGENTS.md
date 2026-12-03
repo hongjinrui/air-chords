@@ -1,0 +1,10 @@
+# 项目维护
+
+这是 buildless 的浏览器空气吉他应用，部署目录是 `dist/`。不需要安装 npm 依赖。保留本地摄像头处理和随包音源，不把摄像头帧传到服务端。
+
+- 改识别时保留世界坐标优先、图像宽高修正、手角色连续性、丢失后的重新准备和防重复触发。`PerformanceGestures` 负责切音、闷音与逐弦动作，基础和弦识别在 `GestureController`。
+- 节奏音频由 `AudioTransport` 使用音频时钟安排，视觉提示随后跟随。调速或换和弦时保持当前相位；切音、休止、闷音保持各自语义。
+- 编歌时读取 `skills/air-chords-score/SKILL.md` 和对应格式说明。`dist/score-contract.json` 是可导出的能力清单；修改和弦/节奏后运行 `node tools/export-contract.mjs` 同步 skill。
+- 示例 JSON 在 `dist/songbook/`，可读谱在 `docs/songbook/`。修改示例后运行校验和渲染脚本同步两者。
+- 演奏与谱面逻辑变更运行 `npm test`。低影响文案修改不需要新增测试。浏览器验证使用本地替身或用户自行允许的摄像头，测试素材放在仓库外。
+- 保留 `.openai/hosting.json` 的 Site 身份与现有访问范围，以及第三方音源/模型许可。制作一份谱面本身不包含发布网站或推送 Git 的授权。

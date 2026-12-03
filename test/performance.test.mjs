@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {PerformanceGestures} from '../dist/performance-gestures.js';
+function frame(pinch,scores){const p=Array.from({length:21},()=>({x:0,y:0,z:0}));p[17].x=1;p[4].x=.2;p[8].x=.2+pinch;return {state:{roles:{right:0},right:{valid:true,longScores:scores}},options:{landmarks:[p],worldLandmarks:[p],pickY:.26}};}
+function update(g,shape,time,extra={}){return g.update(shape.state,time,{...shape.options,...extra});}
+const open=()=>frame(.7,[1,1,1,1]),ok=()=>frame(.1,[0,1,1,1]),fist=()=>frame(.1,[0,0,0,0]),v=()=>frame(.7,[1,1,0,0]);
+test('OK cuts once after open-palm preparation',()=>{const g=new PerformanceGestures();update(g,open(),0);assert.equal(update(g,ok(),50).action,null);assert.equal(update(g,ok(),100).action,'cut');assert.equal(update(g,ok(),150).action,null);});
+test('closing a fist does not steal the existing strum gesture',()=>{const g=new PerformanceGestures();update(g,open(),0);const result=update(g,fist(),50);assert.equal(result.action,null);assert.equal(result.handled,false);});
+test('V needs a half-second hold and does not repeatedly toggle',()=>{const g=new PerformanceGestures();let count=0;for(let t=0;t<=1500;t+=50)if(update(g,v(),t).action==='mute')count++;assert.equal(count,1);});
+test('pinch picking latches the selected string while fingertips close',()=>{const g=new PerformanceGestures();for(const t of [0,50,100])update(g,open(),t,{mode:'pick',pickY:.26});assert.equal(update(g,fist(),150,{mode:'pick',pickY:.72}).action,null);const result=update(g,fist(),200,{mode:'pick',pickY:.72});assert.equal(result.action,'pluck');assert.equal(result.string,6);assert.equal(update(g,fist(),250,{mode:'pick'}).action,null);});
+test('pinch entering the camera cannot accidentally pluck',()=>{const g=new PerformanceGestures();for(let t=0;t<500;t+=50)assert.equal(update(g,fist(),t,{mode:'pick'}).action,null);});

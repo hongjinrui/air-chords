@@ -1,0 +1,97 @@
+{
+  "format": "air-chords-gesture-score",
+  "version": 1,
+  "title": "欢乐颂 · 主题流行扫弦伴奏",
+  "song": "欢乐颂 / Ode to Joy",
+  "attribution": "贝多芬《第九交响曲》主题；此处为新编 C 大调16小节简化伴奏。",
+  "sourceUrl": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=528",
+  "meter": "4/4",
+  "bpm": 66,
+  "notes": [
+    "这是主题的简化扫弦伴奏，旋律由人声或其他乐器演奏。",
+    "先把节奏念成“下、空、下上、空上、下上”，再开始换和弦。",
+    "可先在上方选择“四拍入门”熟悉和弦，再练本谱的流行八分。"
+  ],
+  "bars": [
+    {
+      "chord": "C",
+      "pattern": "pop-8",
+      "section": "A"
+    },
+    {
+      "chord": "G",
+      "pattern": "pop-8",
+      "section": "A"
+    },
+    {
+      "chord": "C",
+      "pattern": "pop-8",
+      "section": "A"
+    },
+    {
+      "chord": "G",
+      "pattern": "pop-8",
+      "section": "A"
+    },
+    {
+      "chord": "C",
+      "pattern": "pop-8",
+      "section": "A 变化"
+    },
+    {
+      "chord": "G",
+      "pattern": "pop-8",
+      "section": "A 变化"
+    },
+    {
+      "chord": "C",
+      "pattern": "pop-8",
+      "section": "A 变化"
+    },
+    {
+      "chord": "C",
+      "pattern": "pop-8",
+      "section": "A 变化"
+    },
+    {
+      "chord": "G",
+      "pattern": "pop-8",
+      "section": "B"
+    },
+    {
+      "chord": "C",
+      "pattern": "pop-8",
+      "section": "B"
+    },
+    {
+      "chord": "G",
+      "pattern": "pop-8",
+      "section": "B"
+    },
+    {
+      "chord": "G",
+      "pattern": "pop-8",
+      "section": "B"
+    },
+    {
+      "chord": "C",
+      "pattern": "pop-8",
+      "section": "收尾"
+    },
+    {
+      "chord": "G",
+      "pattern": "pop-8",
+      "section": "收尾"
+    },
+    {
+      "chord": "G",
+      "pattern": "pop-8",
+      "section": "收尾"
+    },
+    {
+      "chord": "C",
+      "pattern": "pop-8",
+      "section": "收尾"
+    }
+  ]
+}
