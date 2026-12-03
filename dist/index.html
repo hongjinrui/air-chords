@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1e8">
+  <meta name="description" content="用手势弹一把空气吉他。左手切换和弦，右手握拳扫弦，也支持键盘和鼠标弹奏。">
+  <title>空气吉他 · 把和弦交给双手</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231b382b'/%3E%3Cpath d='m43 12 9 9-18 18c3 9-9 20-17 12S20 31 27 34Z' fill='%23dce9ad'/%3E%3Ccircle cx='27' cy='41' r='5' fill='%231b382b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="空气吉他首页">
+        <span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="m29 6 7 7-12 13c3 6-5 15-12 9S13 20 19 23Z"/><circle cx="19" cy="29" r="4"/><path d="m21 26 11-13"/></svg></span>
+        <span><strong>空气吉他<span class="brand-english">AIR CHORDS</span></strong><small>没有吉他，也可以弹唱。</small></span>
+      </a>
+      <button class="text-button" id="helpButton"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4m0 3h.01"/></svg>演奏指南</button>
+    </header>
+
+    <main>
+      <div class="workspace">
+        <section class="stage-column" aria-label="手势演奏区域">
+          <div class="camera-stage" id="cameraStage">
+            <video id="webcam" autoplay playsinline muted aria-label="镜像摄像头画面"></video>
+            <canvas id="handCanvas" aria-label="手部骨骼识别画面"></canvas>
+            <div class="stage-texture" aria-hidden="true"></div>
+            <div class="stage-topbar"><span class="live-tag" id="cameraStatus">CAMERA OFF</span><span class="stage-label">YOUR LITTLE ACOUSTIC ROOM</span><button class="stage-icon" id="swapHands" title="交换选和弦与弹奏的手" aria-label="交换左右手">左右手互换</button></div>
+            <div class="chord-ladder" id="chordLadder" aria-label="手势和弦对照"></div>
+            <div class="strings" id="strings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="stage-current" id="stageCurrent" aria-hidden="true">Am</div>
+            <div class="camera-intro" id="cameraIntro">
+              <div class="hand-art" aria-hidden="true"><svg viewBox="0 0 220 160"><g class="hand-one"><path d="m67 145-17-27-12-30q-3-10 4-11 6-1 11 13l7 12-8-55q-2-12 5-12t9 11l8 41-1-63q0-12 7-12t8 12l3 62 4-48q1-11 8-10t6 12l-2 68 12-19q6-8 12-4t0 15l-23 40-2 18"/><path d="m66 112 16 15 17-4"/></g><g class="hand-two"><path d="m148 146-19-29-9-27q-3-10 4-12t11 11l9 15-6-57q-1-10 6-10t8 10l6 40 1-63q0-11 7-11t7 11l1 61 5-51q1-11 8-10t6 12l-3 55 8-33q3-10 9-8t4 12l-11 59-10 25-1 8"/><path d="m148 115 15 10 21-6"/></g><circle cx="82" cy="126" r="3"/><circle cx="165" cy="125" r="3"/></svg></div>
+              <p class="intro-eyebrow">A LITTLE MUSIC, ANYWHERE.</p>
+              <h1>把和弦，交给双手。</h1>
+              <p class="intro-description">左手选和弦，右手轻轻一握。<br>你的下一首歌，从这里开始。</p>
+              <button class="camera-start" id="startCamera"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="m16 9 5-3v12l-5-3"/></svg><span>开启摄像头</span></button>
+              <span class="privacy-note">画面仅在你的设备上处理</span>
+            </div>
+            <div class="gesture-feedback" id="gestureFeedback" hidden><span id="leftFeedback">左手：等待手势</span><span id="rightFeedback">右手：张开手掌准备</span></div>
+            <div class="stage-bottom"><span id="stageHint">也可以按数字键 1–6 选和弦，空格弹奏</span><button id="stopCamera" hidden>关闭摄像头</button></div>
+            <div class="strum-flash" id="strumFlash" aria-hidden="true"></div>
+          </div>
+          <div class="stage-caption"><span class="caption-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></svg><span id="captionText">一把看不见的吉他，一段听得见的心情。</span></span><span class="audio-status" id="audioStatus">木吉他音色</span></div>
+          <p class="camera-message" id="cameraMessage" role="status" hidden></p>
+        </section>
+
+        <aside class="control-panel" aria-label="演奏控制">
+          <div class="now-playing-label"><span>NOW PLAYING</span><span class="sound-meter" id="soundMeter" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <div class="chord-display" aria-live="polite" aria-atomic="true"><h2 id="chordName">Am</h2><p id="chordFullName">A 小三和弦</p></div>
+          <div class="chord-diagram" id="chordDiagram" aria-label="Am 吉他指法图"></div>
+          <p class="chord-notes" id="chordNotes">A · C · E</p>
+          <div class="panel-divider"></div>
+          <div class="field"><label for="gestureMode">操作方式</label><div class="select-wrap"><select id="gestureMode"><option value="grip">锁定和弦 · 握拳弹奏（推荐）</option><option value="swipe">锁定和弦 · 挥手扫弦</option></select><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></div></div>
+          <div class="play-mode" role="group" aria-label="弹奏方式"><button id="modeStrum" aria-pressed="true"><span aria-hidden="true">♬</span> 扫弦</button><button id="modeArp" aria-pressed="false"><span aria-hidden="true">♫</span> 分解</button></div>
+          <label class="auto-control"><span><strong>自动分解和弦</strong><small>跟着节拍，留出时间唱歌</small></span><input type="checkbox" id="autoPlay" role="switch"><span class="switch-track" aria-hidden="true"></span></label>
+          <div class="slider-field"><div><label for="tempo">速度</label><output for="tempo" id="tempoValue">84 <small>BPM</small></output></div><input id="tempo" type="range" min="40" max="160" value="84" step="1" aria-label="速度 BPM"></div>
+          <div class="slider-field"><div><label for="volume">音量</label><output for="volume" id="volumeValue">43<small>%</small></output></div><input id="volume" type="range" min="0" max="100" value="43" step="1" aria-label="音量百分比"></div>
+          <button class="play-button" id="playChord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7Z"/></svg><span>弹奏和弦</span><kbd>空格</kbd></button>
+        </aside>
+      </div>
+
+      <section class="chord-section" aria-label="选择和弦"><div class="section-heading"><span>六个和弦，无数首歌。</span><span>点击即弹奏 · 数字键切换</span></div><div class="chord-cards" id="chordCards"></div></section>
+      <footer class="page-footer"><span><span class="little-line"></span>随手弹一段，慢慢也成歌。</span><span>耳机里，声音更好听。</span></footer>
+    </main>
+  </div>
+  <dialog id="helpDialog" aria-labelledby="helpTitle"><button id="closeHelp" class="dialog-close" aria-label="关闭演奏指南">×</button><p class="intro-eyebrow">LET’S MAKE SOME MUSIC</p><h2 id="helpTitle">一分钟，上手弹唱。</h2><div class="help-item"><span class="help-icon">左</span><div><h3>伸出手指，选一个和弦</h3><p>左手伸出 1–5 根手指，分别对应 C、G、Am、F、Em。握拳或比「六」（拇指和小指）选择 Dm。保持约 0.2 秒即可锁定。</p></div></div><div class="help-item"><span class="help-icon">右</span><div><h3>张开，再握拳</h3><p>右手先张开手掌，再握拳，弹响当前和弦。每次弹奏前重新张开手掌。也可以在操作方式中选择上下挥手扫弦。</p></div></div><div class="help-item"><span class="help-icon">键</span><div><h3>不用摄像头，也能玩</h3><p>数字键 1–6 切换和弦，空格弹奏。点下方和弦卡片可直接试听。打开「自动分解和弦」，只需换和弦就能伴奏；按 Esc 随时停止自动伴奏。</p></div></div><div class="help-note">让双手完整进入画面，掌心朝向摄像头，保持光线充足。识别反了可点画面右上角「左右手互换」。摄像头不录音，画面不上传。</div><a class="reference-link" href="https://www.bilibili.com/video/BV17nnr6YEjZ/" target="_blank" rel="noopener noreferrer">复刻参考：Bilibili 原视频</a></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
