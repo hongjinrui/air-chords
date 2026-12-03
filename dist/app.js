@@ -1,17 +1,20 @@
-import {CHORDS,CONNECTIONS,GestureController} from './gestures.js';
-import {Guitar} from './music.js';
+import {CHORDS,CONNECTIONS,GestureController,createCalibration} from './gestures.js?v=2';
+import {Guitar} from './music.js?v=2';
 
 const $=id=>document.getElementById(id);
 const guitar=new Guitar(),gesture=new GestureController();
 let selected=2,playMode='strum',autoTimer=null,playTimer=null,toastTimer=null,soundTimer=null;
 let stream=null,detector=null,detectorPromise=null,cameraFrame=null,cameraActive=false,startingCamera=false,cameraGeneration=0,lastVideoTime=-1,lastDetectAt=0;
-let swapped=false;
+let swapped=false,calibration=null,calibrationSession=null;
 const video=$('webcam'),canvas=$('handCanvas'),ctx=canvas.getContext('2d');
-const settings={tempo:84,volume:43,mode:'grip',swapped:false};
+const settings={tempo:84,volume:43,mode:'grip',swapped:false,sensitivity:'standard'};
 try{const saved=JSON.parse(localStorage.getItem('air-chords-v1')||'{}');if(Number.isFinite(saved.tempo))settings.tempo=Math.max(40,Math.min(160,saved.tempo));if(Number.isFinite(saved.volume))settings.volume=Math.max(0,Math.min(100,saved.volume));if(['grip','swipe'].includes(saved.mode))settings.mode=saved.mode;settings.swapped=!!saved.swapped;}catch{}
-$('tempo').value=settings.tempo;$('volume').value=settings.volume;$('gestureMode').value=settings.mode;swapped=settings.swapped;guitar.setVolume(settings.volume/100);
-function saveSettings(){try{localStorage.setItem('air-chords-v1',JSON.stringify({tempo:Number($('tempo').value),volume:Number($('volume').value),mode:$('gestureMode').value,swapped}));}catch{}}
+try{const saved=JSON.parse(localStorage.getItem('air-chords-v1')||'{}');if(['standard','sensitive','steady'].includes(saved.sensitivity))settings.sensitivity=saved.sensitivity;const c=saved.calibration;if(c?.version===2&&[c.thumbThreshold,c.openThreshold,c.closeThreshold].every(Number.isFinite)&&c.thumbThreshold>=-.5&&c.thumbThreshold<=1.5&&c.closeThreshold>=.16&&c.openThreshold<=.86&&c.openThreshold>c.closeThreshold)calibration=c;}catch{}
+$('tempo').value=settings.tempo;$('volume').value=settings.volume;$('gestureMode').value=settings.mode;$('sensitivity').value=settings.sensitivity;swapped=settings.swapped;guitar.setVolume(settings.volume/100);
+function saveSettings(){try{localStorage.setItem('air-chords-v1',JSON.stringify({tempo:Number($('tempo').value),volume:Number($('volume').value),mode:$('gestureMode').value,sensitivity:$('sensitivity').value,swapped,calibration}));}catch{}}
 function toast(message){clearTimeout(toastTimer);$('toast').textContent=message;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,3200);}
+function handNames(){return {selection:swapped?'右手':'左手',performance:swapped?'左手':'右手'};}
+function updateHandInstructions(){const h=handNames();document.querySelector('.intro-description').innerHTML=`${h.selection}选和弦，${h.performance}轻轻一握。<br>你的下一首歌，从这里开始。`;$('stageHint').textContent=cameraActive?`${h.selection}数字选和弦，${h.performance}张开后握拳弹奏`:'也可以按数字键 1–6 选和弦，空格弹奏';}
 function diagram(chord){
   const x=i=>12+i*14,y=f=>23+(f-.5)*19;let svg='<svg viewBox="0 0 94 112" role="img" aria-label="'+chord.name+' 指法，六弦至一弦：'+chord.frets.map(f=>f<0?'不弹':f===0?'空弦':f+'品').join('、')+'">';
   for(let i=0;i<6;i++){svg+=`<path d="M${x(i)} 23V99" stroke="#aab39a" stroke-width=".7"/>`;if(chord.frets[i]===0)svg+=`<circle cx="${x(i)}" cy="13" r="2.5" stroke="#899777" stroke-width=".8"/>`;if(chord.frets[i]<0)svg+=`<path d="m${x(i)-2} 11 4 4m-4 0 4-4" stroke="#a4ad96" stroke-width=".8"/>`;}
@@ -24,7 +27,8 @@ CHORDS.forEach((chord,index)=>{
   const card=document.createElement('button');card.className='chord-card';card.dataset.chord=index;card.setAttribute('aria-pressed',String(index===selected));card.setAttribute('aria-label',`${chord.name} ${chord.full}，数字键 ${index+1}`);card.innerHTML=`<span><span class="card-name">${chord.name}</span><span class="card-mood">${chord.mood}</span></span><span class="card-key"><span>快捷键</span><kbd>${index+1}</kbd></span><span class="card-active" aria-hidden="true"></span>`;card.addEventListener('click',()=>{selectChord(index);if(!$('autoPlay').checked)perform();});$('chordCards').append(card);
   const item=document.createElement('div');item.className='ladder-item';item.dataset.chord=index;item.innerHTML=`<small>${index+1}</small><span>${chord.name}</span><span class="ladder-check">✓</span>`;$('chordLadder').append(item);
 });
-function selectChord(index){
+function selectChord(index,{fromGesture=false}={}){
+  if(!fromGesture)gesture.syncChord(index);
   const changed=selected!==index;selected=index;const chord=CHORDS[index];$('chordName').textContent=chord.name;$('chordFullName').textContent=chord.full;$('chordNotes').textContent=chord.notes;$('stageCurrent').textContent=chord.name;$('chordDiagram').innerHTML=diagram(chord);$('chordDiagram').setAttribute('aria-label',chord.name+' 吉他指法图');
   document.querySelectorAll('.chord-card').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.chord)===index)));document.querySelectorAll('.ladder-item').forEach(el=>el.classList.toggle('active',Number(el.dataset.chord)===index));
   if(changed){guitar.damp();if($('autoPlay').checked)restartAuto();}
@@ -49,10 +53,26 @@ $('modeStrum').addEventListener('click',()=>setMode('strum'));$('modeArp').addEv
 function updateSliders(){for(const id of ['tempo','volume']){const el=$(id),progress=(Number(el.value)-Number(el.min))/(Number(el.max)-Number(el.min))*100;el.style.setProperty('--progress',progress+'%');} $('tempoValue').innerHTML=$('tempo').value+' <small>BPM</small>';$('volumeValue').innerHTML=$('volume').value+'<small>%</small>';}
 $('tempo').addEventListener('input',()=>{updateSliders();saveSettings();if($('autoPlay').checked){guitar.damp();restartAuto();}});$('volume').addEventListener('input',()=>{updateSliders();guitar.setVolume(Number($('volume').value)/100);saveSettings();});
 $('gestureMode').addEventListener('change',()=>{gesture.reset();saveSettings();toast($('gestureMode').value==='grip'?'张开右手，再握拳弹奏':'右手上下挥动，即可扫弦');});
-$('swapHands').addEventListener('click',()=>{swapped=!swapped;gesture.reset();saveSettings();$('swapHands').textContent=swapped?'左右手已互换':'左右手互换';toast(swapped?'右手选和弦，左手弹奏':'左手选和弦，右手弹奏');});
+$('swapHands').addEventListener('click',()=>{cancelCalibration();swapped=!swapped;gesture.reset();saveSettings();updateHandInstructions();$('swapHands').textContent=swapped?'左右手已互换':'左右手互换';toast(swapped?'右手选和弦，左手弹奏':'左手选和弦，右手弹奏');});
+$('sensitivity').addEventListener('change',()=>{gesture.reset();saveSettings();toast($('sensitivity').value==='sensitive'?'右手已设为灵敏：自然张开，再轻握即可':$('sensitivity').value==='steady'?'右手已设为稳健，适合容易误触时使用':'右手已设为标准灵敏度');});
+function showCalibrationStep(){const s=calibrationSession;if(!s)return;const h=handNames();const instructions=[`${h.selection}伸出四指，拇指收进掌心；${h.performance}自然张开。`,`${h.selection}五指自然张开；${h.performance}保持张开。`,`${h.selection}保持五指；${h.performance}握拳，拇指可以自然外露。`];$('calibrationStep').textContent=(s.step+1)+' / 3';$('calibrationInstruction').textContent=instructions[s.step];$('calibrationNote').textContent='把双手放入画面，准备好后开始。';$('calibrationProgress').value=0;$('captureCalibration').disabled=false;$('captureCalibration').textContent='准备好了，开始采集';}
+function cancelCalibration(){calibrationSession=null;$('calibrationPanel').hidden=true;gesture.reset();}
+async function beginCalibration(){if(!cameraActive){await startCamera();if(!cameraActive)return;}stopAuto();gesture.reset();calibrationSession={step:0,stages:[[],[],[]],collecting:false,lastValid:0};$('calibrationPanel').hidden=false;showCalibrationStep();}
+$('calibrateHands').addEventListener('click',beginCalibration);$('cancelCalibration').addEventListener('click',cancelCalibration);
+$('captureCalibration').addEventListener('click',()=>{if(!calibrationSession)return;calibrationSession.collecting=true;calibrationSession.stages[calibrationSession.step]=[];calibrationSession.lastValid=0;$('captureCalibration').disabled=true;$('captureCalibration').textContent='正在采集，请保持…';});
+function collectCalibration(state,now){
+  const s=calibrationSession;if(!s?.collecting)return;
+  const l=state.left,r=state.right;const leftReady=l?.valid&&l.longScores.every(v=>v>.48);const rightReady=r?.valid&&(s.step<2?r.longOpen>=3&&r.openness>.52:r.longOpen<=1&&r.openness<.55);
+  if(!leftReady||!rightReady){const h=handNames();$('calibrationNote').textContent=!l?.valid||!r?.valid?'请让两只手完整进入画面。':!leftReady?`请把${h.selection}的四根长手指伸开。`:s.step<2?`请把${h.performance}自然张开。`:`请把${h.performance}握起，拇指不用藏起来。`;if(now-s.lastValid>200)s.stages[s.step]=[];return;}
+  s.lastValid=now;const samples=s.stages[s.step];samples.push({thumbMetric:l.thumbMetric,longScores:l.longScores,openness:r.openness,time:now});const span=now-samples[0].time;$('calibrationProgress').value=Math.min(1,samples.length/12,span/650);$('calibrationNote').textContent='识别到了，继续保持这个手势…';
+  if(samples.length<12||span<650)return;
+  s.collecting=false;s.step++;
+  if(s.step<3){showCalibrationStep();return;}
+  try{calibration=createCalibration(s.stages);saveSettings();$('calibrationStatus').textContent='已按你的手势校准 · 仅保存在本机';cancelCalibration();toast(`校准完成，试试五指 Em 和${handNames().performance}握拳。`);}catch(error){s.step=0;s.stages=[[],[],[]];showCalibrationStep();$('calibrationNote').textContent=error.message;}
+}
 document.addEventListener('keydown',event=>{
   if($('helpDialog').open)return;
-  if(event.key==='Escape'){stopAuto();return;}
+  if(event.key==='Escape'){if(calibrationSession)cancelCalibration();stopAuto();return;}
   const target=event.target;if(target.matches('input,select,textarea')||target.isContentEditable)return;if(event.ctrlKey||event.metaKey||event.altKey)return;
   if(/^[1-6]$/.test(event.key)&&!event.repeat){event.preventDefault();selectChord(Number(event.key)-1);}
   if(event.code==='Space'){if(target.closest('button')&&!target.matches('#playChord,.chord-card'))return;event.preventDefault();if(!event.repeat)perform();}
@@ -72,21 +92,22 @@ async function getDetector(){
 }
 function resizeCanvas(){const ratio=Math.min(window.devicePixelRatio||1,2);const rect=canvas.getBoundingClientRect();if(canvas.width!==Math.round(rect.width*ratio)||canvas.height!==Math.round(rect.height*ratio)){canvas.width=Math.round(rect.width*ratio);canvas.height=Math.round(rect.height*ratio);}}
 function canvasPoint(point){const w=canvas.width,h=canvas.height,vw=video.videoWidth||w,vh=video.videoHeight||h;const scale=Math.max(w/vw,h/vh),dx=(w-vw*scale)/2,dy=(h-vh*scale)/2;return {x:w-(point.x*vw*scale+dx),y:point.y*vh*scale+dy};}
-function drawHands(result){
+function drawHands(result,roles){
   resizeCanvas();ctx.clearRect(0,0,canvas.width,canvas.height);const ratio=Math.min(window.devicePixelRatio||1,2);
-  result.landmarks.forEach((points,i)=>{const label=result.handedness[i]?.[0]?.categoryName;const choosing=label===(swapped?'Right':'Left');const coords=points.map(canvasPoint);ctx.strokeStyle=choosing?'#d8ee9e':'#eef3dd';ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=1.3*ratio;ctx.globalAlpha=.85;for(const [a,b]of CONNECTIONS){ctx.beginPath();ctx.moveTo(coords[a].x,coords[a].y);ctx.lineTo(coords[b].x,coords[b].y);ctx.stroke();}for(const index of [0,4,8,12,16,20]){ctx.beginPath();ctx.arc(coords[index].x,coords[index].y,(index===0?3.2:2.3)*ratio,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;});
+  result.landmarks.forEach((points,i)=>{const choosing=roles.left===i;const coords=points.map(canvasPoint);ctx.strokeStyle=choosing?'#d8ee9e':roles.right===i?'#eef3dd':'#a3b5a1';ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=1.3*ratio;ctx.globalAlpha=.85;for(const [a,b]of CONNECTIONS){ctx.beginPath();ctx.moveTo(coords[a].x,coords[a].y);ctx.lineTo(coords[b].x,coords[b].y);ctx.stroke();}for(const index of [0,4,8,12,16,20]){ctx.beginPath();ctx.arc(coords[index].x,coords[index].y,(index===0?3.2:2.3)*ratio,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;});
 }
 function cameraLoop(now){
   if(!cameraActive)return;
-  if(video.readyState>=2 && video.currentTime!==lastVideoTime && now-lastDetectAt>=50){
+  if(video.readyState>=2 && video.currentTime!==lastVideoTime && now-lastDetectAt>=32){
     lastVideoTime=video.currentTime;lastDetectAt=now;
     try{
-      const result=detector.detectForVideo(video,now);drawHands(result);const state=gesture.update(result.landmarks,result.handedness,now,{swapped,mode:$('gestureMode').value});
-      if(state.chord!==null)selectChord(state.chord);
+      const result=detector.detectForVideo(video,now);const state=gesture.update(result.landmarks,result.handedness,now,{swapped,mode:$('gestureMode').value,worldLandmarks:result.worldLandmarks,aspect:video.videoWidth/video.videoHeight,sensitivity:$('sensitivity').value,calibration,suppress:!!calibrationSession});drawHands(result,state.roles);
+      if(calibrationSession)collectCalibration(state,now);
+      if(state.chord!==null)selectChord(state.chord,{fromGesture:true});
       if(state.trigger && !$('autoPlay').checked)perform({direction:state.direction});
       const selectionHand=swapped?'右手':'左手',playHand=swapped?'左手':'右手';
-      $('leftFeedback').textContent=state.leftCount===null?selectionHand+'：等待手势':`${selectionHand}：${CHORDS[selected].name} 已锁定`;
-      $('rightFeedback').textContent=state.rightCount===null?playHand+'：请进入画面':$('gestureMode').value==='swipe'?playHand+'：上下挥动扫弦':state.armed?playHand+'：握拳弹奏':playHand+'：张开手掌准备';
+      $('leftFeedback').textContent=state.leftCount===null?selectionHand+'：'+state.leftStatus:state.leftStatus==='已锁定'?`${selectionHand}：${CHORDS[selected].name} 已锁定`:state.candidate!==null?`${selectionHand}：${state.leftCount} 指 · 确认 ${Math.round(state.progress*100)}%`:selectionHand+'：'+state.leftStatus;
+      $('rightFeedback').textContent=playHand+'：'+state.rightStatus;$('rightFeedback').classList.toggle('ready',state.armed);$('leftFeedback').classList.toggle('ready',state.leftStatus==='已锁定');
     }catch(e){console.error('Hand detection failed',e);stopCamera();showCameraMessage('手势识别暂时中断，请重新开启摄像头。仍可使用数字键和空格弹奏。');return;}
   }
   cameraFrame=requestAnimationFrame(cameraLoop);
@@ -104,7 +125,7 @@ async function startCamera(){
     stream=acquired;video.srcObject=stream;await video.play();$('startCamera').querySelector('span').textContent='正在加载手势识别…';await detectorReady;
     if(generation!==cameraGeneration){acquired.getTracks().forEach(t=>t.stop());return;}
     cameraActive=true;lastVideoTime=-1;lastDetectAt=0;gesture.reset();$('cameraStage').classList.add('camera-on');$('cameraIntro').hidden=true;$('stopCamera').hidden=false;$('gestureFeedback').hidden=false;$('cameraStatus').textContent='CAMERA ON';$('stageHint').textContent='左手数字选和弦，右手张开后握拳弹奏';
-    stream.getVideoTracks()[0].addEventListener('ended',()=>{if(cameraActive){stopCamera();showCameraMessage('摄像头已断开。重新连接后可再次开启。');}},{once:true});cameraFrame=requestAnimationFrame(cameraLoop);
+    updateHandInstructions();stream.getVideoTracks()[0].addEventListener('ended',()=>{if(cameraActive){stopCamera();showCameraMessage('摄像头已断开。重新连接后可再次开启。');}},{once:true});cameraFrame=requestAnimationFrame(cameraLoop);
   }catch(error){
     if(acquired)acquired.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;
     const messages={NotAllowedError:'摄像头权限未开启。请在浏览器地址栏允许摄像头后重试；也可直接用数字键和空格弹奏。',NotFoundError:'没有找到摄像头。连接摄像头后重试，或先用数字键和空格弹奏。',NotReadableError:'摄像头可能正被其他应用占用，请关闭占用的应用后重试。',OverconstrainedError:'当前摄像头无法使用，请换一个摄像头后重试。'};
@@ -112,6 +133,7 @@ async function startCamera(){
   }finally{startingCamera=false;$('startCamera').disabled=false;$('startCamera').querySelector('span').textContent='开启摄像头';}
 }
 function stopCamera(){
+  cancelCalibration();
   cameraActive=false;cameraGeneration++;if(cameraFrame)cancelAnimationFrame(cameraFrame);cameraFrame=null;
   if(stream)stream.getTracks().forEach(track=>track.stop());stream=null;video.srcObject=null;ctx.clearRect(0,0,canvas.width,canvas.height);gesture.reset();$('cameraStage').classList.remove('camera-on');$('cameraIntro').hidden=false;$('stopCamera').hidden=true;$('gestureFeedback').hidden=true;$('cameraStatus').textContent='CAMERA OFF';$('stageHint').textContent='也可以按数字键 1–6 选和弦，空格弹奏';
 }
@@ -120,5 +142,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAuto();
 window.addEventListener('pagehide',()=>{stopCamera();stopAuto();});
 new ResizeObserver(()=>{if(cameraActive)resizeCanvas();}).observe($('cameraStage'));
 selectChord(selected);updateSliders();if(swapped)$('swapHands').textContent='左右手已互换';
+updateHandInstructions();
+if(calibration)$('calibrationStatus').textContent='已按你的手势校准 · 仅保存在本机';
 // Prime small audio samples only; camera assets are loaded after the camera button is pressed.
 document.addEventListener('pointerdown',()=>{guitar.init().then(()=>guitar.loading).then(tone=>{if(tone==='synth')toast('采样暂未加载，已使用本地拨弦音色。');}).catch(()=>{});},{once:true});

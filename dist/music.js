@@ -1,4 +1,4 @@
-import {CHORDS,chordMidi} from './gestures.js';
+import {CHORDS,chordMidi} from './gestures.js?v=2';
 
 export class Guitar {
   constructor(){this.ctx=null;this.volume=.43;this.buffers=new Map();this.voices=new Set();this.loading=null;this.tone='sample';this.generation=0;}
