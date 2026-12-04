@@ -1,6 +1,6 @@
 # 空气吉他 · Air Chords
 
-[打开演奏网页](https://air-chords-27463.smartladybird2.chatgpt.site/) · [GitHub](https://github.com/hongjinrui/air-chords)（目前均保留私人访问范围）
+[打开演奏网页 · GitHub Pages](https://hongjinrui.github.io/air-chords-web/) · [HTML操作手册](https://hongjinrui.github.io/air-chords-web/manual.html) · [开发源码（私有）](https://github.com/hongjinrui/air-chords) · [网页发布仓库（公开）](https://github.com/hongjinrui/air-chords-web)
 
 用手势或键盘弹和弦伴奏。先选一种演奏方式，整首保持该方式。左手选择和弦，右手到拍点再发声；换和弦本身不会自动出声。
 
@@ -87,6 +87,12 @@ python -X utf8 skills/air-chords-score/scripts/render_score.py path/to/song.json
 右手统一状态机要求张掌停稳后准备，结合位移、速度和加速度识别扫弦；手腕移动时取消屈指候选，避免延迟误拨。无名指明显主导时抑制较弱的中指连带动作，同幅合拨保留。空间闷音有进入/退出缓冲；丢手或超过220ms跟踪间隔重新准备。此类阈值仍需真实手型验证。
 
 底部“真人验收练习”含80BPM的8次下扫、8音分解与止音/闷音切换，实际记录动作与时间，可附人工观察导出JSON。自动化用合成轨迹与摄像头替身，不能当作真人识别率或舒适度证明。
+
+## GitHub Pages 发布
+
+当前在线版由GitHub Pages提供HTTPS访问，不需要GPT账号、OpenAI API或密钥。识别模型、WASM、吉他采样及谱库全部随站点托管，摄像头画面在浏览器本地处理。
+
+发布仓库是`hongjinrui/air-chords-web`，Pages来源为`main`分支根目录。更新时将本项目的`dist/`内容同步到发布仓库根目录，保留`.nojekyll`、第三方许可和发布README，再提交推送。只发布网页运行文件；本仓库的Git历史、`.openai`配置及本地素材不放进网页发布仓库。源码仓库保持私有。
 
 ## 本地运行与开发
 
