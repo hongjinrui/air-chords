@@ -1,31 +1,47 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {PerformanceGestures} from '../dist/performance-gestures.js';
-function frame(pinch,scores){const p=Array.from({length:21},()=>({x:0,y:0,z:0}));p[17].x=1;p[4].x=.2;p[8].x=.2+pinch;return {state:{roles:{right:0},right:{valid:true,geometryValid:true,longScores:scores,thumbMetric:.8}},options:{landmarks:[p],worldLandmarks:[p],pickY:.26}};}
-function update(g,shape,time,extra={}){return g.update(shape.state,time,{mode:'grip',...shape.options,...extra});}
-const open=()=>frame(.7,[1,1,1,1]),ok=()=>frame(.1,[0,1,1,1]),fist=()=>frame(.1,[0,0,0,0]),v=()=>{const f=frame(.7,[1,1,0,0]);f.state.right.thumbMetric=0;return f;};
-test('OK cuts once after open-palm preparation',()=>{const g=new PerformanceGestures();update(g,open(),0);assert.equal(update(g,ok(),50).action,null);assert.equal(update(g,ok(),100).action,'cut');assert.equal(update(g,ok(),150).action,null);});
-test('closing a fist does not steal the existing strum gesture',()=>{const g=new PerformanceGestures();update(g,open(),0);const result=update(g,fist(),50);assert.equal(result.action,null);assert.equal(result.handled,false);});
-test('V needs a half-second hold and does not repeatedly toggle',()=>{const g=new PerformanceGestures();let count=0;for(let t=0;t<=1500;t+=50)if(update(g,v(),t).action==='mute')count++;assert.equal(count,1);});
-test('pinch picking latches the selected string while fingertips close',()=>{const g=new PerformanceGestures();for(const t of [0,50,100])update(g,open(),t,{mode:'pick',pickY:.26});assert.equal(update(g,fist(),150,{mode:'pick',pickY:.72}).action,null);const result=update(g,fist(),200,{mode:'pick',pickY:.72});assert.equal(result.action,'pluck');assert.equal(result.string,6);assert.equal(update(g,fist(),250,{mode:'pick'}).action,null);});
-test('pinch entering the camera cannot accidentally pluck',()=>{const g=new PerformanceGestures();for(let t=0;t<500;t+=50)assert.equal(update(g,fist(),t,{mode:'pick'}).action,null);});
+// The traces below are synthetic regressions, not webcam accuracy measurements.
+const shape=(v=[.8,1,1,1],{x=.5,y=.4,pinky=1}={})=>({roles:{right:0},aspect:1,right:{valid:true,geometryValid:true,thumbMetric:v[0],longScores:[...v.slice(1),pinky],palm:{x,y},imageSpan:.2}});
+const opts={mode:'unified'};
+const warm=g=>{for(let t=0;t<=200;t+=40)g.update(shape(),t,opts);};
+const run=(g,v,start=240,extra={},pos={})=>{let hits=[];for(let t=start;t<=start+160;t+=40){const r=g.update(shape(v,pos),t,{...opts,...extra});if(r.action)hits.push(r);}return hits;};
 
-
-const fingerFrame=(values,pinch=.7)=>{const f=frame(pinch,[...values.slice(1),1]);f.state.right.thumbMetric=values[0];return f;};
-const prepare=g=>{for(const t of [0,40,80])update(g,fingerFrame([.8,1,1,1]),t,{mode:'unified'});};
-function closeFinger(g,values,start=120,extra={}){let hit;for(const t of [start,start+40,start+80,start+120]){const r=update(g,fingerFrame(values),t,{mode:'unified',...extra});if(r.action)hit=r;}return hit;}
-
-test('fingerstyle assigns thumb to current chord bass and fingers to 3, 2 and 1 regardless of screen position',()=>{
- for(const [finger,string]of [5,3,2,1].entries()){const g=new PerformanceGestures();prepare(g);const values=[.8,1,1,1];values[finger]=0;const hit=closeFinger(g,values,120,{pickY:.95});assert.equal(hit.action,'pluck');assert.equal(hit.string,string);for(let t=280;t<=560;t+=40)assert.equal(update(g,fingerFrame(values),t,{mode:'unified',pickY:.01}).action,null);}
- for(const bassString of [4,6]){const g=new PerformanceGestures();prepare(g);assert.equal(closeFinger(g,[0,1,1,1],120,{bassString}).string,bassString);}
+test('fixed finger roles and actual chord bass never depend on fingertip screen targeting',()=>{
+ for(const [i,string]of [5,3,2,1].entries()){const g=new PerformanceGestures();warm(g);const v=[.8,1,1,1];v[i]=0;const hits=run(g,v,240,{bassString:5});assert.equal(hits.length,1);assert.equal(hits[0].string,string);assert.equal(run(g,v,440).length,0);}
+ for(const bassString of [4,6]){const g=new PerformanceGestures();warm(g);assert.equal(run(g,[0,1,1,1],240,{bassString})[0].string,bassString);}
 });
-test('fingerstyle combines concurrent fingers without requiring a fist or closing the thumb',()=>{const g=new PerformanceGestures();prepare(g);const hit=closeFinger(g,[.8,0,0,0]);assert.deepEqual(hit.strings,[3,2,1]);assert.equal(hit.string,null);});
-test('natural hand thresholds are used, releasing rearms, and tracking gaps discard pending attacks',()=>{
- const g=new PerformanceGestures(),profile={performance:{open:[.6,.8,.8,.8],close:[.2,.5,.5,.5]}};prepare(g);assert.equal(closeFinger(g,[.8,.4,1,1],120,{calibration:profile}).string,3);
- for(const t of [280,320,360])update(g,fingerFrame([.8,1,1,1]),t,{mode:'unified'});assert.equal(closeFinger(g,[.8,0,1,1],400).string,3);
- assert.equal(update(g,fingerFrame([.8,0,1,1]),1200,{mode:'unified'}).action,null);
+test('thumb+index is a group pluck, whole fist is silent cut, and there is no OK/V command',()=>{
+ let g=new PerformanceGestures();warm(g);assert.deepEqual(run(g,[0,0,1,1])[0].strings,[5,3]);
+ g=new PerformanceGestures();warm(g);const hits=run(g,[0,0,0,0],240,{}, {pinky:0});assert.deepEqual(hits.map(h=>h.action),['cut']);assert.equal(run(g,[0,0,0,0],440,{}, {pinky:0}).length,0);
+ g=new PerformanceGestures();warm(g);const all=run(g,[0,1,1,0],240,{}, {pinky:0});assert.ok(all.every(h=>h.action==='pluck'));assert.ok(all.every(h=>h.action!=='mute'));
 });
-test('OK and V cancel finger closures before they can play a stray note',()=>{const g=new PerformanceGestures();prepare(g);update(g,ok(),120,{mode:'unified'});assert.equal(update(g,ok(),160,{mode:'unified'}).action,'cut');for(let t=200;t<400;t+=40)assert.equal(update(g,ok(),t,{mode:'unified'}).action,null);let mute=0;for(let t=440;t<=1440;t+=40){const r=update(g,v(),t,{mode:'unified'});if(r.action==='mute')mute++;else assert.equal(r.action,null);}assert.equal(mute,1);});
-test('closed hands entering frame cannot pluck and open palms remain available for sweeping',()=>{const g=new PerformanceGestures();for(let t=0;t<500;t+=40)assert.equal(update(g,fingerFrame([0,0,0,0]),t,{mode:'unified'}).action,null);for(const t of [600,640,680])assert.equal(update(g,fingerFrame([.8,1,1,1]),t,{mode:'unified'}).handled,false);});
-
-test('a relaxed pinky during ring-finger picking does not turn a note into a V mute command',()=>{const g=new PerformanceGestures();for(const t of [0,40,80]){const f=fingerFrame([.8,1,1,1]);f.state.right.longScores[3]=0;update(g,f,t,{mode:'unified'});}let plucks=0,mutes=0;for(let t=120;t<=1200;t+=40){const f=fingerFrame([.8,1,1,0]);f.state.right.longScores[3]=0;const r=update(g,f,t,{mode:'unified'});if(r.action==='pluck'){plucks++;assert.equal(r.string,1);}if(r.action==='mute')mutes++;}assert.equal(plucks,1);assert.equal(mutes,0);});
-
-test('the default detector uses fingerstyle rather than the retired screen-pointing interaction',()=>{const g=new PerformanceGestures();for(const t of [0,40,80])g.update(fingerFrame([.8,1,1,1]).state,t,fingerFrame([.8,1,1,1]).options);let hit;for(const t of [120,160,200,240]){const f=fingerFrame([.8,1,0,1]),r=g.update(f.state,t,f.options);if(r.action)hit=r;}assert.equal(hit.action,'pluck');assert.equal(hit.string,2);});
+test('intentional equal-strength groups survive; ring-dominant motion suppresses only much weaker middle coactivation',()=>{
+ const g=new PerformanceGestures();warm(g);assert.deepEqual(run(g,[.8,0,0,0])[0].strings,[3,2,1]);
+ const c={performance:{open:[.5,.65,.65,.65],close:[.2,.28,.28,.28],openValues:[.8,1,1,1],closedValues:[0,0,0,0]}};
+ const h=new PerformanceGestures();warm(h);let hits=[];for(const [t,middle,ring]of [[240,.7,0],[280,.4,0],[320,.2,0],[360,.2,0],[400,.2,0],[440,.2,0]]){const a=h.update(shape([.8,1,middle,ring]),t,{...opts,calibration:c});if(a.action)hits.push(a);}assert.equal(hits.length,1);assert.equal(hits[0].string,1);
+});
+test('reentry with closed fingers is silent until a stable open preparation; gaps discard pending notes',()=>{
+ const g=new PerformanceGestures();for(let t=0;t<600;t+=40)assert.equal(g.update(shape([0,0,0,0]),t,opts).action,null);
+ for(let t=640;t<=880;t+=40)g.update(shape(),t,opts);assert.equal(run(g,[.8,0,1,1],920)[0].string,3);
+ g.update(shape(),1120,opts);g.update(shape(),1160,opts);g.update(shape([.8,0,1,1]),1200,opts);g.update(shape([.8,0,1,1]),1240,opts);assert.equal(g.update(shape([.8,0,1,1]),1600,opts).action,null);
+});
+test('eight fast downstrokes and slow returns emit exactly eight downs, forceful upward strokes remain available',()=>{
+ const g=new PerformanceGestures();warm(g);let now=240,hits=[],y=.4;
+ for(let n=0;n<8;n++){
+  for(let j=0;j<4;j++){y+=.025;const a=g.update(shape(undefined,{y}),now,opts);now+=32;if(a.action)hits.push(a);}
+  for(let j=0;j<25;j++){y-=.004;const a=g.update(shape(undefined,{y}),now,opts);now+=32;if(a.action)hits.push(a);}
+ }
+ assert.deepEqual(hits.map(h=>h.action),Array(8).fill('down'));
+ for(let j=0;j<5;j++){y-=.027;const a=g.update(shape(undefined,{y}),now,opts);now+=32;if(a.action)hits.push(a);}assert.equal(hits.at(-1).action,'up');
+});
+test('sweeping with finger closures cannot emit delayed plucks when the wrist stops',()=>{
+ const g=new PerformanceGestures();warm(g);let hits=[];for(let j=0;j<5;j++){const a=g.update(shape([.8,0,1,1],{y:.4+j*.03}),240+j*32,opts);if(a.action)hits.push(a);}for(let j=0;j<8;j++){const a=g.update(shape([.8,0,1,1],{y:.52}),420+j*32,opts);if(a.action)hits.push(a);}assert.deepEqual(hits,[]);
+});
+test('bridge zone is momentary with hysteresis and crossing alone never plucks',()=>{
+ const g=new PerformanceGestures();warm(g);const calibration={bridge:{x:.5,direction:1,enter:.08,leave:.04}};let a=g.update(shape(undefined,{x:.59}),240,{...opts,calibration});assert.equal(a.muted,true);assert.equal(a.muteChanged,true);assert.equal(a.action,null);a=g.update(shape(undefined,{x:.56}),280,{...opts,calibration});assert.equal(a.muted,true);a=g.update(shape(undefined,{x:.52}),320,{...opts,calibration});assert.equal(a.muted,false);assert.equal(a.muteChanged,true);assert.equal(a.action,null);
+});
+test('chuck requires closed long fingers, thumb outside and a downward attack; stationary pose is silent',()=>{
+ const g=new PerformanceGestures();warm(g);assert.equal(run(g,[.8,0,0,0],240,{}, {pinky:0}).length,0);let hits=[];for(let j=0;j<5;j++){const a=g.update(shape([.8,0,0,0],{pinky:0,y:.4+j*.028}),440+j*32,opts);if(a.action)hits.push(a);}assert.deepEqual(hits.map(h=>h.action),['chuck']);
+});
+test('faster sweep traces produce higher velocity and shorter spread without another gesture',()=>{
+ const play=delta=>{const g=new PerformanceGestures();warm(g);let hit;for(let j=0;j<6;j++){const a=g.update(shape(undefined,{y:.4+j*delta}),240+j*32,opts);if(a.action)hit=a;}return hit;};const slow=play(.02),fast=play(.04);assert.ok(fast.velocity>slow.velocity);assert.ok(fast.spread<slow.spread);
+});

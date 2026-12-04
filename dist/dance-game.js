@@ -1,9 +1,9 @@
-import {CHORDS} from './gestures.js?v=5';
-import {gamePlan,buildTargets,RhythmJudge} from './game-judge.js?v=5';
-import {lyricAt,lyricStart} from './lyrics.js?v=5';
-import {rightInstruction} from './input-modes.js?v=5';
+import {CHORDS} from './gestures.js?v=0.6.0';
+import {gamePlan,buildTargets,RhythmJudge} from './game-judge.js?v=0.6.0';
+import {lyricAt,lyricStart} from './lyrics.js?v=0.6.0';
+import {rightInstruction} from './input-modes.js?v=0.6.0';
 const $=id=>document.getElementById(id);
-const handTrackLabel=t=>(t.muted&&t.action!=='cut'?'闷':'')+({down:'下扫',up:'上扫',cut:'停音',pluck:t.strings.length>1?'合拨':t.strings[0]>=4?'拇指':({3:'食指',2:'中指',1:'无名指'}[t.strings[0]])}[t.action]??'等待');
+const handTrackLabel=t=>(t.muted&&!['cut','chuck'].includes(t.action)?'闷':'')+({down:'下扫',up:'上扫',cut:'握拳止音',chuck:'下拍拍弦',pluck:t.strings.length>1?'合拨':t.strings[0]>=4?'拇指':({3:'食指',2:'中指',1:'无名指'}[t.strings[0]])}[t.action]??'等待');
 export class DanceGame{
  constructor(studio){
   this.studio=studio;this.state='idle';this.isOpen=false;this.frame=null;this.lastLyric='';
@@ -86,6 +86,6 @@ export class DanceGame{
   const line=w*.76,gap=84,card=64;c.fillStyle='#0b211d';c.fillRect(0,0,w,h);c.font='13px system-ui';c.textAlign='center';
   for(let beat=Math.floor(phase)-12;beat<phase+12;beat++){if(beat%this.plan.division)continue;const x=line+(phase-beat)*gap;if(x<0||x>w)continue;c.strokeStyle='#a8c4ab22';c.beginPath();c.moveTo(x,25);c.lineTo(x,h-18);c.stroke();c.fillStyle='#9ab19a';if(Math.abs(x-line)>28)c.fillText(String(((Math.floor(beat/this.plan.division)%(this.plan.meter==='4/4'?4:this.plan.meter==='3/4'?3:2))+(this.plan.meter==='4/4'?4:this.plan.meter==='3/4'?3:2))%(this.plan.meter==='4/4'?4:this.plan.meter==='3/4'?3:2)+1),x,17);}
   c.fillStyle='#bfe29422';c.fillRect(line-8,25,16,h-40);c.strokeStyle='#d9f5ac';c.lineWidth=2;c.beginPath();c.moveTo(line,22);c.lineTo(line,h-12);c.stroke();c.fillStyle='#d9f5ac';c.font='13px system-ui';c.fillText('判定',line,17);
-  for(const target of this.judge.targets){const x=line+(phase-target.ordinal)*gap;if(x< -card||x>w+card)continue;const hit=target.state==='hit',bad=['bad','miss'].includes(target.state);c.fillStyle=hit?'#266d47':bad?'#8e3545':target.state==='partial'?'#6b6532':'#dce8c6';c.strokeStyle=hit?'#71e5a4':bad?'#ff95a0':'#a5bc82';c.lineWidth=1.2;c.beginPath();if(c.roundRect)c.roundRect(x-card/2,40,card,76,7);else c.rect(x-card/2,40,card,76);c.fill();c.stroke();c.fillStyle=hit||bad?'#ffffff':'#1b3c2d';c.font='14px system-ui';c.fillText((CHORDS.findIndex(ch=>ch.name===target.chord)+1)+' '+target.chord,x,60);c.font='bold 14px system-ui';c.fillText(this.studio.inputMode==='gesture'?handTrackLabel(target):rightInstruction(target,'keyboard',{chord:target.chord,short:true}),x,87,card-5);c.font='14px system-ui';c.fillText(hit?'✓':bad?'×':target.action==='pluck'?target.strings.join('+')+'弦':'',x,105);}
+  for(const target of this.judge.targets){const x=line+(phase-target.ordinal)*gap;if(x< -card||x>w+card)continue;const hit=target.state==='hit',bad=['bad','miss'].includes(target.state);c.fillStyle=hit?'#266d47':bad?'#8e3545':target.state==='partial'?'#6b6532':'#dce8c6';c.strokeStyle=hit?'#71e5a4':bad?'#ff95a0':'#a5bc82';c.lineWidth=1.2;c.beginPath();if(c.roundRect)c.roundRect(x-card/2,40,card,76,7);else c.rect(x-card/2,40,card,76);c.fill();c.stroke();c.fillStyle=hit||bad?'#ffffff':'#1b3c2d';c.font='14px system-ui';c.fillText((this.studio.chordSlots.indexOf(target.chord)+1)+' '+target.chord,x,60);c.font='bold 14px system-ui';c.fillText(this.studio.inputMode==='gesture'?handTrackLabel(target):rightInstruction(target,'keyboard',{chord:target.chord,short:true}),x,87,card-5);c.font='14px system-ui';c.fillText(hit?'✓':bad?'×':target.action==='pluck'?target.strings.join('+')+'弦':'',x,105);}
  }
 }

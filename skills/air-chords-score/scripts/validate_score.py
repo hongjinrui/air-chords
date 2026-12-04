@@ -87,6 +87,12 @@ def validate(data, contract, allow_legacy=False):
         return errors
     errors.extend(validate_lyrics(data, meter, allow_legacy))
     chords = {c['name']: c for c in contract['chords']}
+    slots = data.get('chordSlots', contract.get('defaultSlots', ['C','Dm','Em','F','G','Am']))
+    if not isinstance(slots, list) or len(slots) != 6 or any(not isinstance(n, str) or n not in chords for n in slots) or len(set(slots)) != 6:
+        errors.append('chordSlots需为六个不同的受支持和弦。')
+        slots = []
+    if 'transpose' in data and (type(data['transpose']) is not int or not -12 <= data['transpose'] <= 12):
+        errors.append('transpose需为-12到+12的整数半音。')
     patterns = {p['id']: p for p in contract['patterns']}
     size = len(meter['labels'])
     for index, bar in enumerate(bars):
@@ -95,7 +101,7 @@ def validate(data, contract, allow_legacy=False):
             errors.append(at + '内容无效。')
             continue
         chord = bar.get('chord')
-        if not isinstance(chord, str) or chord not in chords:
+        if not isinstance(chord, str) or chord not in chords or chord not in slots:
             errors.append(at + '和弦不受支持。')
         section = bar.get('section', '')
         if not isinstance(section, str) or len(section) > 40:
@@ -112,7 +118,7 @@ def validate(data, contract, allow_legacy=False):
         previous = 0
         clean_changes = []
         for change in changes:
-            if not isinstance(change, dict) or type(change.get('step')) is not int or not previous < change['step'] < size or not isinstance(change.get('chord'), str) or change['chord'] not in chords:
+            if not isinstance(change, dict) or type(change.get('step')) is not int or not previous < change['step'] < size or not isinstance(change.get('chord'), str) or change['chord'] not in chords or change['chord'] not in slots:
                 errors.append(at + '换和弦需在小节内按升序填写，且不能重复。')
             else:
                 previous = change['step']

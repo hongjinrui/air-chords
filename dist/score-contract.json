@@ -1,7 +1,29 @@
 {
   "format": "air-chords-gesture-score",
   "version": 1,
-  "appVersion": "0.5.0",
+  "appVersion": "0.6.0",
+  "defaultSlots": [
+    "C",
+    "Dm",
+    "Em",
+    "F",
+    "G",
+    "Am"
+  ],
+  "chordSlots": {
+    "count": 6,
+    "unique": true,
+    "field": "chordSlots",
+    "meaning": "per-song slots; defaults to C Dm Em F G Am"
+  },
+  "transpose": {
+    "field": "transpose",
+    "semitones": [
+      -12,
+      12
+    ],
+    "shapesUnchanged": true
+  },
   "bpmRange": [
     40,
     160
@@ -22,30 +44,30 @@
       "bassString": 5
     },
     {
-      "name": "G",
+      "name": "Dm",
       "gesture": 2,
       "frets": [
-        3,
-        2,
-        0,
-        0,
-        0,
-        3
-      ],
-      "bassString": 6
-    },
-    {
-      "name": "Am",
-      "gesture": 3,
-      "frets": [
+        -1,
         -1,
         0,
         2,
+        3,
+        1
+      ],
+      "bassString": 4
+    },
+    {
+      "name": "Em",
+      "gesture": 3,
+      "frets": [
+        0,
         2,
-        1,
+        2,
+        0,
+        0,
         0
       ],
-      "bassString": 5
+      "bassString": 6
     },
     {
       "name": "F",
@@ -61,28 +83,93 @@
       "bassString": 6
     },
     {
-      "name": "Em",
+      "name": "G",
       "gesture": 5,
       "frets": [
-        0,
+        3,
         2,
-        2,
         0,
         0,
-        0
+        0,
+        3
       ],
       "bassString": 6
     },
     {
-      "name": "Dm",
+      "name": "Am",
       "gesture": 6,
+      "frets": [
+        -1,
+        0,
+        2,
+        2,
+        1,
+        0
+      ],
+      "bassString": 5
+    },
+    {
+      "name": "D",
+      "gesture": null,
       "frets": [
         -1,
         -1,
         0,
         2,
         3,
+        2
+      ],
+      "bassString": 4
+    },
+    {
+      "name": "E7",
+      "gesture": null,
+      "frets": [
+        0,
+        2,
+        0,
+        1,
+        0,
+        0
+      ],
+      "bassString": 6
+    },
+    {
+      "name": "Fm",
+      "gesture": null,
+      "frets": [
+        1,
+        3,
+        3,
+        1,
+        1,
         1
+      ],
+      "bassString": 6
+    },
+    {
+      "name": "G7",
+      "gesture": null,
+      "frets": [
+        3,
+        2,
+        0,
+        0,
+        0,
+        1
+      ],
+      "bassString": 6
+    },
+    {
+      "name": "Dsus4",
+      "gesture": null,
+      "frets": [
+        -1,
+        -1,
+        0,
+        2,
+        3,
+        3
       ],
       "bassString": 4
     }
@@ -162,7 +249,7 @@
       "name": "流行八分",
       "meter": "4/4",
       "kind": "strum",
-      "description": "下、空、下上、空上、下上。空拍时手继续摆动。",
+      "description": "下、空、下上、空上、下上。空拍缓慢回位，不做发力扫弦。",
       "events": [
         {
           "step": 0,
@@ -218,6 +305,40 @@
         {
           "step": 6,
           "action": "cut"
+        },
+        {
+          "step": 7,
+          "action": "up"
+        }
+      ]
+    },
+    {
+      "id": "pop-chuck",
+      "name": "流行拍弦",
+      "meter": "4/4",
+      "kind": "strum",
+      "description": "第2、4拍发嚓声并收音；拍弦和安静止音是两种动作。",
+      "events": [
+        {
+          "step": 0,
+          "action": "down",
+          "accent": true
+        },
+        {
+          "step": 2,
+          "action": "chuck"
+        },
+        {
+          "step": 3,
+          "action": "up"
+        },
+        {
+          "step": 4,
+          "action": "down"
+        },
+        {
+          "step": 6,
+          "action": "chuck"
         },
         {
           "step": 7,
@@ -422,16 +543,28 @@
     "down",
     "up",
     "cut",
+    "chuck",
     "pluck",
     "rest"
   ],
   "keys": {
-    "chords": "1–6",
-    "down": "ArrowDown",
-    "up": "ArrowUp",
-    "cut": "Space",
+    "chords": "Q W E / A S D (1–6 aliases; tap to latch)",
+    "chordKeys": [
+      "Q",
+      "W",
+      "E",
+      "A",
+      "S",
+      "D"
+    ],
+    "down": "H / ArrowDown",
+    "up": "Y / ArrowUp",
+    "bass": "Space",
+    "cut": "Semicolon",
+    "chuck": "Quote",
     "palmMute": "Shift (hold)",
-    "treble": "Enter",
+    "treble": "M",
+    "pause": "P",
     "strings": [
       "U:6",
       "I:5",
@@ -443,13 +576,14 @@
     "stop": "Escape"
   },
   "gestures": {
-    "chords": "左手比1–5或拇指加小指的6，握拳保持和弦",
-    "down": "右手张开，向下挥动",
-    "up": "右手张开，向上挥动",
-    "pluck": "拇指轻收拨当前和弦低音；食指3弦、中指2弦、无名指1弦；松开再拨，无需瞄准画面",
-    "treble": "食指、中指、无名指一起轻收，合拨3、2、1弦",
-    "cut": "右手OK：拇指食指接触，另外三指张开",
-    "palmMute": "右手V（拇指收起）保持半秒切换短音状态；在乐句前准备"
+    "chords": "左手比1–5或拇指加小指的6；握拳保持。默认C Dm Em F G Am，以当前歌曲六槽为准",
+    "down": "右手张掌短促下挥；缓慢回位不弹",
+    "up": "右手张掌短促上挥",
+    "pluck": "手腕停稳，手掌略斜向摄像头；拇指轻收拨低音，食指3、中指2、无名指1；小指自然放松，松开再拨",
+    "treble": "食指、中指、无名指一起轻收，小指自然放松，合拨3、2、1弦",
+    "cut": "五指全部收紧成拳，停止余音；松开后可再次止音",
+    "chuck": "四根长手指收拢，拇指留在外侧，整掌短促下拍，发嚓声并收掉余音",
+    "palmMute": "移到演奏手外侧的着色区域内弹短音；移回正常区恢复延音，不用开关手势"
   },
   "inputModes": [
     "gesture",

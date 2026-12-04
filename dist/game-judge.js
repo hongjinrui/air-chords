@@ -1,9 +1,9 @@
-import {CHORDS} from './gestures.js?v=5';
-import {scorePlan} from './scores.js?v=5';
+import {CHORDS} from './gestures.js?v=0.6.0';
+import {scorePlan} from './scores.js?v=0.6.0';
 
 export function gamePlan(score,{difficulty='easy',startBar=0}={}){
  const plan=scorePlan(score,{countIn:true,startBar});
- if(difficulty==='easy')for(const step of plan.steps){if(step.countIn)continue;const cut=step.events.find(e=>e.action==='cut');step.events=cut?[cut]:step.localStep%plan.division===0?[{step:step.localStep,action:'down',accent:step.localStep===0}]:[];}
+ if(difficulty==='easy')for(const step of plan.steps){if(step.countIn)continue;const cut=step.events.find(e=>['cut','chuck'].includes(e.action));step.events=cut?[cut]:step.localStep%plan.division===0?[{step:step.localStep,action:'down',accent:step.localStep===0}]:[];}
  return plan;
 }
 export function buildTargets(plan){
@@ -28,9 +28,9 @@ export class RhythmJudge{
   const offset=position-target.ordinal;
   if(!['pending','partial'].includes(target.state))return this.result(null,'extra','重复弹奏',offset);
   if(input.sourceValid===false)return this.result(target,'bad','左手未稳定或未入镜',offset);
-  if(target.action!=='cut'&&input.chord!==target.chord)return this.result(target,'bad',`和弦应为 ${target.chord}，当前 ${input.chord??'未识别'}`,offset);
+  if(!['cut','chuck'].includes(target.action)&&input.chord!==target.chord)return this.result(target,'bad',`和弦应为 ${target.chord}，当前 ${input.chord??'未识别'}`,offset);
   if(input.action!==target.action)return this.result(target,'bad','右手动作不符',offset);
-  if(target.action!=='cut'&&!!input.muted!==target.muted)return this.result(target,'bad',target.muted?'这一拍需要闷音':'这一拍需要自然延音',offset);
+  if(!['cut','chuck'].includes(target.action)&&!!input.muted!==target.muted)return this.result(target,'bad',target.muted?'这一拍需要闷音':'这一拍需要自然延音',offset);
   if(target.action==='pluck'){
    const strings=input.strings??[input.string];
    if(!strings.length||strings.some(s=>!target.strings.includes(s)||target.received.has(s)))return this.result(target,'bad','拨错弦或重复拨弦',offset);

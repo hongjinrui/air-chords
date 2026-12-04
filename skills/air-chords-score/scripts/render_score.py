@@ -20,20 +20,23 @@ def instruction(event, mode, chord, contract):
     muted = event.get('palmMute', False)
     strings = event.get('strings', [contract['chords'][next(i for i, c in enumerate(contract['chords']) if c['name'] == chord)]['bassString'] if event.get('string') == 'bass' else event.get('string')])
     if mode == 'gesture':
-        if kind == 'cut': return '做OK，停住余音'
-        prefix = '闷音状态下，' if muted else ''
-        if kind in ['down', 'up']: return prefix + ('张掌下挥' if kind == 'down' else '张掌上挥')
+        if kind == 'cut': return '五指全部收紧成拳，停住余音'
+        if kind == 'chuck': return '四指收拢、拇指在外，整掌短促下拍发嚓声'
+        prefix = '移到演奏手外侧闷音区，' if muted else ''
+        if kind in ['down', 'up']: return prefix + ('张掌快下扫，缓慢回位' if kind == 'down' else '张掌快上扫')
         bass = next(c['bassString'] for c in contract['chords'] if c['name'] == chord)
         fingers = {bass: '拇指', 3: '食指', 2: '中指', 1: '无名指'}
         if all(s in fingers for s in strings):
             return prefix + '、'.join(fingers[s] for s in strings) + '轻收，拨第' + '、'.join(map(str, strings)) + '弦'
         raise ValueError('这份手势谱包含超出当前手指分工的弦号，需先改编，不能临时使用键盘代替。')
     keys = contract['keys']
-    if kind == 'cut': return '按空格，停住余音'
+    if kind == 'cut': return '右手小指按 ;，停住余音'
+    if kind == 'chuck': return '右手小指按单引号，拍弦发嚓声'
     prefix = '按住Shift，再' if muted else ''
-    if kind in ['down', 'up']: return prefix + ('按↓，下扫' if kind == 'down' else '按↑，上扫')
+    if kind in ['down', 'up']: return prefix + ('按H，下扫' if kind == 'down' else '按Y，上扫')
     keymap = {int(item.split(':')[1]): item.split(':')[0] for item in keys['strings']}
-    if set(strings) == {1, 2, 3}: return prefix + '按回车，合拨高音3、2、1弦'
+    if set(strings) == {1, 2, 3}: return prefix + '按M，合拨高音3、2、1弦'
+    if event.get('string') == 'bass': return prefix + '按空格，拨当前和弦低音第' + str(strings[0]) + '弦'
     return prefix + '按' + '+'.join(keymap[s] for s in strings) + '，拨第' + '、'.join(map(str, strings)) + '弦'
 
 def render(score, contract, mode='gesture'):
@@ -43,7 +46,11 @@ def render(score, contract, mode='gesture'):
         raise ValueError('能力清单过旧，请先用当前应用导出score-contract.json。')
     meter = contract['meters'][score['meter']]
     size, division = len(meter['labels']), meter['division']
+    slots = score.get('chordSlots', contract['defaultSlots'])
     chords = {c['name']: c for c in contract['chords']}
+    chord_keys = contract['keys']['chordKeys']
+    first = slots[0]
+    first_bass = chords[first]['bassString']
     patterns = {p['id']: p for p in contract['patterns']}
     label = '手势模式' if mode == 'gesture' else '键盘模式'
     lines = [f"# {text(score['title'])} · {label}谱", '', f"{score['meter']} · {score['bpm']} BPM · {len(score['bars'])}小节 · 简化伴奏", '', f'**整首使用{label}。**', '', '本谱的左手先选和弦，右手到拍点再发声。换和弦本身不会自动弹奏。', '']
@@ -53,11 +60,12 @@ def render(score, contract, mode='gesture'):
     else:
         lines += ['纯音乐，无演唱歌词。', '']
     lines += ['## 先练四步', '']
+    lines += [f"本谱六槽：{'；'.join(str(i+1)+'='+name for i,name in enumerate(slots))}。", '', f"全局移调：{score.get('transpose',0):+d} 半音；槽位和指型不变。", '']
     if mode == 'gesture':
-        lines += ['1. 左手举1根食指，等C标签亮起。', '2. 保持C，右手张掌向下挥一次，听到下扫。', '3. 右手拇指向掌心轻收，拨C的低音第5弦；松开后可再拨。', '4. 做OK：拇指食指接触，另外三指张开，停住余音。', '', '开启摄像头后按提示做3个动作，应用自动采集适应双手，完成后才能弹奏。向上挥是上扫。右手拇指拨当前和弦低音；食指、中指、无名指分别拨3、2、1弦，一起轻收就是合拨。无需对准屏幕位置。V（拇指收起）保持半秒切换闷音状态，先在预备拍或乐句间准备；闷音状态下后续音短促，再做一次V恢复自然延音。']
+        lines += [f'1. 左手举1根食指，等{first}标签亮起。', f'2. 保持{first}，右手张掌短促下挥一次；缓慢回位不弹。', f'3. 右手拇指轻收，拨{first}的低音第{first_bass}弦；松开后再拨。', '4. 右手五指全部收紧成拳，停止余音。', '', '开启摄像头后按3步提示自动准备，没有另一个校准按钮。右手手掌略斜向镜头（可从约45°尝试），手腕停稳再拨弦；拇指低音、食指3、中指2、无名指1，小指自然放松。多指等幅轻收可合拨；不用指向画面。外侧着色区弹短音，移回主区恢复自然延音。拍弦是四指收拢、拇指在外再短促下拍；与全拳的安静止音不同。']
     else:
-        lines += ['1. 左手按1，选中C。', '2. 右手按↓下扫；↑是上扫。', '3. 按I拨第5弦。U I O分别拨6、5、4弦，J K L分别拨3、2、1弦；回车合拨3、2、1弦。', '4. 按空格停住余音；按住Shift再弹发短音，松开Shift恢复自然延音。']
-    lines += ['', '和弦表：' + '；'.join(f"{c['gesture']}＝{c['name']}" for c in contract['chords']) + '。' + ('手势6是拇指＋小指，握拳保持原和弦。' if mode == 'gesture' else '数字键只选和弦，右手发声键才会弹响。'), '', '6弦最低、1弦最高。每拍先做“拍头”，再做“半拍后”；写着“等”时不弹，余音自然保留。' if division == 2 else '6弦最低、1弦最高。每大拍三格，从拍头依次做第2、第3小格；BPM按大拍计算。', '', '## 歌词与逐拍动作', '']
+        lines += [f'1. 左手点按Q（或1），选{first}后松开，不要长按和弦键。', '2. 右手H下扫、Y上扫。', f'3. 右拇指空格拨当前和弦低音（{first}为{first_bass}弦）；UIO / JKL分别拨6、5、4 / 3、2、1弦，M合拨3、2、1弦。', '4. 右小指 ; 止音，单引号拍弦；左小指按住Shift时发短音，松开恢复。', '', '右手食指负责Y/H/U/J/M，中指I/K，无名指O/L，小指;与单引号，拇指空格。P暂停/继续滚动跟奏，Esc停止。多键合拨受键盘硬件限制，优先用M合拨高音三弦；和弦键点按锁定可减少冲突。']
+    lines += ['', '手势6是拇指＋小指，左手握拳保持原和弦。' if mode == 'gesture' else '左手Q W E / A S D按槽位1–6排列，数字1–6为别名。换和弦不自动发声。', '', '6弦最低、1弦最高。每拍先做“拍头”，再做“半拍后”；“等”不发新音，保留余音。' if division == 2 else '6弦最低、1弦最高。每大拍三格，BPM按大拍计算。', '', '## 歌词与逐拍动作', '']
     for index, bar in enumerate(score['bars']):
         lines += [f"### 第{index+1}小节" + (' · ' + text(bar['section']) if bar.get('section') else ''), '']
         for cue in score.get('lyrics', {}).get('cues', []):
@@ -71,8 +79,8 @@ def render(score, contract, mode='gesture'):
             step, name = change['step'], change['chord']
             beat, sub = step//division+1, step%division
             where = f'第{beat}拍' + ('后半拍' if sub and division == 2 else f'第{sub+1}小格' if sub else '拍头')
-            number = chords[name]['gesture']
-            left = f'比{number}，选{name}' if mode == 'gesture' else f'按{number}，选{name}'
+            number = slots.index(name)+1
+            left = f'比{number}，选{name}' if mode == 'gesture' else f'点按{chord_keys[number-1]}（或{number}），选{name}后松开'
             lines += [f'左手：**{left}**（{where}开始）。', '']
         events = bar.get('events', patterns[bar['pattern']]['events'] if bar.get('pattern') in patterns else [])
         for beat in range(meter['beats']):
@@ -84,7 +92,7 @@ def render(score, contract, mode='gesture'):
                 parts.append(when + '：' + instruction(event, mode, chord_at(bar, step), contract))
             lines.append(f'- 第{beat+1}' + ('大拍' if division == 3 else '拍') + '：' + '；'.join(parts) + '。')
         lines += ['']
-    lines += ['## 在网页练习', '', f'选择{label}，导入同名JSON。先听示范，再点“滚动跟奏”。', '', '入门档把发声音符简化为每拍下扫、保留停音；原谱档使用本谱完整动作。提示向右到判定线时演奏，和弦、动作、拍点都正确才变绿，错误或漏弹变红。练习期间保持当前演奏方式。', '']
+    lines += ['## 在网页练习', '', f'选择{label}，导入同名JSON。先听示范，再点“滚动跟奏”。', '', '入门档把发声音符简化为每拍下扫、保留止音和拍弦；原谱档使用本谱完整动作。提示向右到判定线时演奏，和弦、动作、拍点都正确才变绿，错误或漏弹变红。练习期间保持当前演奏方式。', '']
     if score.get('notes'): lines += ['## 编配说明', ''] + ['- ' + text(n) for n in score['notes']] + ['']
     if score.get('attribution'): lines += [text(score['attribution']), '']
     if score.get('sourceUrl'): lines += [f"编配资料：[来源]({score['sourceUrl']})。", '']

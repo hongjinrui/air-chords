@@ -10,7 +10,7 @@ test('opening a camera runs all three poses automatically and only then supplies
  stage(setup,frame(0),0);assert.equal(setup.step,1);assert.equal(setup.ready,false);
  stage(setup,frame(0),750);assert.equal(setup.step,1,'four fingers cannot masquerade as five');
  stage(setup,frame(.8),1500);assert.equal(setup.step,2);assert.equal(setup.ready,false);
- const done=stage(setup,frame(.8,true),2250);assert.equal(done.ready,true);assert.equal(done.profile.version,3);
+ const done=stage(setup,frame(.8,true),2250);assert.equal(done.ready,true);assert.equal(done.profile.version,4);
  assert.ok(done.profile.thumbThreshold>0&&done.profile.thumbThreshold<.8);
  done.profile.performance.open.forEach((v,i)=>assert.ok(v>done.profile.performance.close[i]));
  assert.equal(new AutoHandSetup().ready,false,'a new camera session cannot reuse an unchecked ready state');

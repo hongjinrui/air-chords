@@ -6,15 +6,16 @@ export const METERS={
 };
 export const PATTERNS=[
  {id:'down-4',name:'四拍入门',meter:'4/4',kind:'strum',description:'每拍一次下扫；第一拍略重。',events:[hit(0,'down',{accent:true}),hit(2,'down'),hit(4,'down'),hit(6,'down')]},
- {id:'pop-8',name:'流行八分',meter:'4/4',kind:'strum',description:'下、空、下上、空上、下上。空拍时手继续摆动。',events:[hit(0,'down',{accent:true}),hit(2,'down'),hit(3,'up'),hit(5,'up'),hit(6,'down'),hit(7,'up')]},
+ {id:'pop-8',name:'流行八分',meter:'4/4',kind:'strum',description:'下、空、下上、空上、下上。空拍缓慢回位，不做发力扫弦。',events:[hit(0,'down',{accent:true}),hit(2,'down'),hit(3,'up'),hit(5,'up'),hit(6,'down'),hit(7,'up')]},
  {id:'pop-cut',name:'流行切音',meter:'4/4',kind:'strum',description:'第2、4拍切断余音；切音本身不发新音。',events:[hit(0,'down',{accent:true}),hit(2,'cut'),hit(3,'up'),hit(4,'down'),hit(6,'cut'),hit(7,'up')]},
+ {id:'pop-chuck',name:'流行拍弦',meter:'4/4',kind:'strum',description:'第2、4拍发嚓声并收音；拍弦和安静止音是两种动作。',events:[hit(0,'down',{accent:true}),hit(2,'chuck'),hit(3,'up'),hit(4,'down'),hit(6,'chuck'),hit(7,'up')]},
  {id:'muted-8',name:'八分闷扫',meter:'4/4',kind:'strum',description:'每个八分音符发出短促闷音，1、3拍稍重。',events:Array.from({length:8},(_,step)=>hit(step,step%2?'up':'down',{palmMute:true,accent:step===0||step===4}))},
  {id:'arp-8',name:'八分分解',meter:'4/4',kind:'arpeggio',description:'低音、3、2、3、1、3、2、3弦。低音弦随和弦自动选择。',events:['bass',3,2,3,1,3,2,3].map((string,step)=>hit(step,'pluck',{string,accent:step===0}))},
  {id:'waltz-3',name:'三拍圆舞曲',meter:'3/4',kind:'arpeggio',description:'第一拍低音，第2、3拍轻拨高音三弦。',events:[hit(0,'pluck',{string:'bass',accent:true}),hit(2,'pluck',{strings:[3,2,1]}),hit(4,'pluck',{strings:[3,2,1]})]},
  {id:'sway-6',name:'六八摇摆',meter:'6/8',kind:'arpeggio',description:'两大拍、每拍三等分：低音、3、2、1、2、3弦。速度按大拍计算。',events:['bass',3,2,1,2,3].map((string,step)=>hit(step,'pluck',{string,accent:step===0||step===3}))}
 ];
 export function getPattern(id){const p=PATTERNS.find(p=>p.id===id);if(!p)throw new Error('未知节奏型：'+id);return p;}
-export function actionLabel(event){if(!event)return '—';if(event.action==='cut')return '切';if(event.action==='rest')return '—';const prefix=event.palmMute?'闷':'';if(event.action==='down')return prefix+'下';if(event.action==='up')return prefix+'上';if(event.action==='pluck')return prefix+'拨'+(event.strings?.join('+')??(event.string==='bass'?'低':event.string));return '?';}
+export function actionLabel(event){if(!event)return '—';if(event.action==='cut')return '止';if(event.action==='chuck')return 'X拍';if(event.action==='rest')return '—';const prefix=event.palmMute?'闷':'';if(event.action==='down')return prefix+'下';if(event.action==='up')return prefix+'上';if(event.action==='pluck')return prefix+'拨'+(event.strings?.join('+')??(event.string==='bass'?'低':event.string));return '?';}
 export function patternPlan(patternId){const p=getPattern(patternId),m=METERS[p.meter];return {meter:p.meter,division:m.division,steps:m.labels.map((label,localStep)=>({bar:0,localStep,label,pattern:p.id,chord:null,events:p.events.filter(e=>e.step===localStep)}))};}
 
 // Queue Web Audio events ahead; drawing and hand inference do not set the clock.

@@ -1,11 +1,20 @@
 export const CHORDS = [
   {name:'C', full:'C 大三和弦', mood:'明亮', notes:'C · E · G', frets:[-1,3,2,0,1,0], fingers:[0,3,2,0,1,0]},
+  {name:'Dm', full:'D 小三和弦', mood:'细腻', notes:'D · F · A', frets:[-1,-1,0,2,3,1], fingers:[0,0,0,2,3,1]},
+  {name:'Em', full:'E 小三和弦', mood:'沉静', notes:'E · G · B', frets:[0,2,2,0,0,0], fingers:[0,2,3,0,0,0]},
+  {name:'F', full:'F 大三和弦', mood:'温暖', notes:'F · A · C', frets:[1,3,3,2,1,1], fingers:[1,3,4,2,1,1], barre:1},
   {name:'G', full:'G 大三和弦', mood:'开阔', notes:'G · B · D', frets:[3,2,0,0,0,3], fingers:[2,1,0,0,0,3]},
   {name:'Am', full:'A 小三和弦', mood:'温柔', notes:'A · C · E', frets:[-1,0,2,2,1,0], fingers:[0,0,2,3,1,0]},
-  {name:'F', full:'F 大三和弦', mood:'温暖', notes:'F · A · C', frets:[1,3,3,2,1,1], fingers:[1,3,4,2,1,1], barre:1},
-  {name:'Em', full:'E 小三和弦', mood:'沉静', notes:'E · G · B', frets:[0,2,2,0,0,0], fingers:[0,2,3,0,0,0]},
-  {name:'Dm', full:'D 小三和弦', mood:'细腻', notes:'D · F · A', frets:[-1,-1,0,2,3,1], fingers:[0,0,0,2,3,1]}
+  {name:'D', full:'D 大三和弦', mood:'明亮', notes:'D · F♯ · A', frets:[-1,-1,0,2,3,2], fingers:[0,0,0,1,3,2]},
+  {name:'E7', full:'E 属七和弦', mood:'张力', notes:'E · G♯ · B · D', frets:[0,2,0,1,0,0], fingers:[0,2,0,1,0,0]},
+  {name:'Fm', full:'F 小三和弦', mood:'色彩', notes:'F · A♭ · C', frets:[1,3,3,1,1,1], fingers:[1,3,4,1,1,1], barre:1},
+  {name:'G7', full:'G 属七和弦', mood:'回归', notes:'G · B · D · F', frets:[3,2,0,0,0,1], fingers:[3,2,0,0,0,1]},
+  {name:'Dsus4', full:'D 挂四和弦', mood:'悬留', notes:'D · G · A', frets:[-1,-1,0,2,3,3], fingers:[0,0,0,1,3,4]}
 ];
+export const DEFAULT_SLOTS=['C','Dm','Em','F','G','Am'];
+export const chordIndex=name=>CHORDS.findIndex(c=>c.name===name);
+export const slotsFor=score=>score?.chordSlots??DEFAULT_SLOTS;
+export function soundingChord(name,semitones=0){const m=/^([A-G])([#b]?)(.*)$/.exec(name);if(!m)return name;const roots={C:0,D:2,E:4,F:5,G:7,A:9,B:11},n=roots[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);return ['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'][((n+semitones)%12+12)%12]+m[3];}
 export const OPEN_STRINGS = [40,45,50,55,59,64];
 export const CONNECTIONS = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[0,17],[17,18],[18,19],[19,20]];
 export function chordMidi(chord) { return chord.frets.flatMap((f,i)=>f<0?[]:[OPEN_STRINGS[i]+f]); }

@@ -163,3 +163,13 @@ body[data-input-mode=gesture] .chord-card:disabled,body[data-input-mode=gesture]
  .game-controls>button{min-height:42px;padding:8px 10px}.game-running .game-controls{gap:8px}.game-running .game-result-row{min-height:54px}.game-result-row strong{font-size:14px}
  .lesson-panel{padding:16px}#lessonGoal{font-size:18px}.help-steps{font-size:16px}
 }
+
+/* Added settings use normal document flow, including at narrow widths. */
+.site-header{flex-wrap:wrap;gap:12px}.manual-link{margin-left:auto;text-decoration:none;font-size:13px}
+.tone-status{padding:0 16px;margin:10px 0 0;font-size:13px;color:#d6bf88}body[data-input-mode="keyboard"] .tone-status{display:none}
+.transpose-field{display:grid;grid-template-columns:1fr 76px;gap:8px;align-items:center;font-size:14px;margin:18px 0}.transpose-field small{grid-column:1/-1;color:#687761;line-height:1.5}.transpose-field select,.slot-field select,.rehearsal-controls select{border:1px solid #bdc8af;background:#fafbf6;border-radius:6px;padding:8px;font:inherit;min-width:0;color:#243f30}
+.slot-settings{margin-top:16px}.slot-settings summary{font-size:14px;line-height:1.8;cursor:pointer}.slot-editor{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding-top:12px}.slot-field{display:grid;gap:6px;font-size:13px}.technique-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.technique-controls button{gap:8px;min-width:0}.technique-controls button:last-child{grid-column:1/-1}
+.rehearsal-panel{border-top:1px solid #c8cfbc;padding:22px 0;line-height:1.8}.rehearsal-panel summary{cursor:pointer;font-weight:600}.rehearsal-panel p{font-size:14px;max-width:74ch}.rehearsal-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.rehearsal-controls label{display:grid;gap:6px;max-width:100%}.human-observation{display:grid;gap:6px;max-width:650px;font-size:14px}.human-observation input{padding:10px;font:inherit;border:1px solid #bdc8af;border-radius:6px;min-width:0;width:100%}.rehearsal-controls select{max-width:100%}
+@media(max-width:600px){.slot-editor{grid-template-columns:repeat(3,minmax(0,1fr))}.site-header .manual-link{margin-left:0}.site-header .brand{width:100%}.slot-settings summary span{display:block}.chord-card .card-key kbd{font-size:12px}.rehearsal-controls{align-items:stretch}.rehearsal-controls label{width:100%}}
+
+.tone-status{color:#80612f}.game-running .tone-status{color:#dfd1a6;padding:0 6px;font-size:12px;line-height:1.5;margin:6px 0}.camera-toolbar{column-gap:10px}
