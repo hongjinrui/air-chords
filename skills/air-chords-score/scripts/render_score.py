@@ -23,9 +23,11 @@ def instruction(event, mode, chord, contract):
         if kind == 'cut': return '做OK，停住余音'
         prefix = '闷音状态下，' if muted else ''
         if kind in ['down', 'up']: return prefix + ('张掌下挥' if kind == 'down' else '张掌上挥')
-        if len(strings) == 1: return prefix + f'食指指向第{strings[0]}弦，等高亮后捏合'
-        if set(strings) == {1, 2, 3}: return prefix + '张掌后合拳，合拨高音3、2、1弦'
-        raise ValueError('这份手势谱包含尚无固定手势的合拨组合，需先改编，不能临时使用键盘代替。')
+        bass = next(c['bassString'] for c in contract['chords'] if c['name'] == chord)
+        fingers = {bass: '拇指', 3: '食指', 2: '中指', 1: '无名指'}
+        if all(s in fingers for s in strings):
+            return prefix + '、'.join(fingers[s] for s in strings) + '轻收，拨第' + '、'.join(map(str, strings)) + '弦'
+        raise ValueError('这份手势谱包含超出当前手指分工的弦号，需先改编，不能临时使用键盘代替。')
     keys = contract['keys']
     if kind == 'cut': return '按空格，停住余音'
     prefix = '按住Shift，再' if muted else ''
@@ -52,7 +54,7 @@ def render(score, contract, mode='gesture'):
         lines += ['纯音乐，无演唱歌词。', '']
     lines += ['## 先练四步', '']
     if mode == 'gesture':
-        lines += ['1. 左手举1根食指，等C标签亮起。', '2. 保持C，右手张掌向下挥一次，听到下扫。', '3. 右手只伸食指，指向第5弦，等弦高亮后拇指食指捏合；松开才能再拨。', '4. 做OK：拇指食指接触，另外三指张开，停住余音。', '', '向上挥是上扫；张掌后合拳是高音3、2、1弦合拨。V保持半秒切换闷音状态，先在预备拍或乐句间准备；闷音状态下后续音短促，再做一次V恢复自然延音。']
+        lines += ['1. 左手举1根食指，等C标签亮起。', '2. 保持C，右手张掌向下挥一次，听到下扫。', '3. 右手拇指向掌心轻收，拨C的低音第5弦；松开后可再拨。', '4. 做OK：拇指食指接触，另外三指张开，停住余音。', '', '开启摄像头后按提示做3个动作，应用自动采集适应双手，完成后才能弹奏。向上挥是上扫。右手拇指拨当前和弦低音；食指、中指、无名指分别拨3、2、1弦，一起轻收就是合拨。无需对准屏幕位置。V（拇指收起）保持半秒切换闷音状态，先在预备拍或乐句间准备；闷音状态下后续音短促，再做一次V恢复自然延音。']
     else:
         lines += ['1. 左手按1，选中C。', '2. 右手按↓下扫；↑是上扫。', '3. 按I拨第5弦。U I O分别拨6、5、4弦，J K L分别拨3、2、1弦；回车合拨3、2、1弦。', '4. 按空格停住余音；按住Shift再弹发短音，松开Shift恢复自然延音。']
     lines += ['', '和弦表：' + '；'.join(f"{c['gesture']}＝{c['name']}" for c in contract['chords']) + '。' + ('手势6是拇指＋小指，握拳保持原和弦。' if mode == 'gesture' else '数字键只选和弦，右手发声键才会弹响。'), '', '6弦最低、1弦最高。每拍先做“拍头”，再做“半拍后”；写着“等”时不弹，余音自然保留。' if division == 2 else '6弦最低、1弦最高。每大拍三格，从拍头依次做第2、第3小格；BPM按大拍计算。', '', '## 歌词与逐拍动作', '']

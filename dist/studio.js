@@ -1,11 +1,11 @@
-import {CHORDS} from './gestures.js?v=4';
-import {PATTERNS,METERS,getPattern,patternPlan,AudioTransport} from './rhythms.js?v=4';
-import {stringMidi,bassString} from './music.js?v=4';
-import {validateScore,scorePlan,barEvents,chordAtStep} from './scores.js?v=4';
-import {DanceGame} from './dance-game.js?v=4';
-import {gamePlan,buildTargets} from './game-judge.js?v=4';
-import {lyricsForBar} from './lyrics.js?v=4';
-import {STRING_KEYS,leftInstruction,rightInstruction,gestureCompatible} from './input-modes.js?v=4';
+import {CHORDS} from './gestures.js?v=5';
+import {PATTERNS,METERS,getPattern,patternPlan,AudioTransport} from './rhythms.js?v=5';
+import {stringMidi,bassString} from './music.js?v=5';
+import {validateScore,scorePlan,barEvents,chordAtStep} from './scores.js?v=5';
+import {DanceGame} from './dance-game.js?v=5';
+import {gamePlan,buildTargets} from './game-judge.js?v=5';
+import {lyricsForBar} from './lyrics.js?v=5';
+import {STRING_KEYS,leftInstruction,rightInstruction,gestureCompatible,gestureFinger} from './input-modes.js?v=5';
 const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
 const noteName=midi=>['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'][midi%12]+(Math.floor(midi/12)-1);
@@ -28,7 +28,7 @@ export class Studio{
   $('cutSound').addEventListener('click',()=>this.cut({source:'keyboard'}));$('pluckTreble').addEventListener('click',()=>this.pluckMany([3,2,1],{source:'keyboard'}));
   $('palmMute').addEventListener('pointerdown',()=>{if(this.inputMode==='keyboard')this.setKeyboardMute(true);});
   for(const type of ['pointerup','pointercancel','pointerleave'])$('palmMute').addEventListener(type,()=>{if(this.inputMode==='keyboard')this.setKeyboardMute(false);});
-  for(let i=0;i<6;i++){const string=6-i,b=el('button','string-button');b.dataset.string=string;b.append(el('span','string-name',string+' 弦'),el('span','string-line'),el('span','string-note'),el('kbd','',STRING_KEYS[i]));b.addEventListener('click',()=>{this.chooseString(string);this.pluck(string,{source:'keyboard'});});$('stringButtons').append(b);const line=el('div','pick-line');line.dataset.string=string;line.append(el('span','',string+'弦'));$('pickGuide').append(line);}
+  for(let i=0;i<6;i++){const string=6-i,b=el('button','string-button');b.dataset.string=string;b.append(el('span','string-name',string+' 弦'),el('span','string-line'),el('span','string-note'),el('kbd','',STRING_KEYS[i]));b.addEventListener('click',()=>{this.chooseString(string);this.pluck(string,{source:'keyboard'});});$('stringButtons').append(b);}
   $('songSelect').addEventListener('change',()=>this.loadSong($('songSelect').value));$('demoScore').addEventListener('click',()=>this.playScore(false));$('practiceScore').addEventListener('click',()=>this.playScore(true));$('stopScore').addEventListener('click',()=>this.stop());
   $('importScore').addEventListener('click',()=>$('scoreFile').click());$('scoreFile').addEventListener('change',e=>this.importFile(e.target.files[0]));$('downloadScore').addEventListener('click',()=>this.downloadScore());
   $('beginLesson').addEventListener('click',()=>this.startLesson());$('endLesson').addEventListener('click',()=>this.endLesson());$('lessonSong').addEventListener('click',async()=>{this.endLesson();await this.loadSong('twinkle.json');this.game.open();});
@@ -40,7 +40,7 @@ export class Studio{
  leftText(name){return this.mapHands(leftInstruction(name,this.inputMode));}
  rightText(event,options={}){return this.mapHands(rightInstruction(event,this.inputMode,{chord:event.chord??CHORDS[this.getChord()].name,...options}));}
  persist(){try{localStorage.setItem('air-chords-studio-v1',JSON.stringify({pattern:this.pattern,inputMode:this.inputMode}));}catch{}}
- sourceAllowed(source){return source===this.inputMode;}
+ sourceAllowed(source){return source===this.inputMode&&(source!=='gesture'||!!this.handState?.calibrated);}
  setInputMode(mode){
   if(mode===this.inputMode)return;
   if(this.game.active){this.toast('先停止本次跟奏，再选择另一种演奏方式。');return;}
@@ -50,14 +50,14 @@ export class Studio{
   document.body.dataset.inputMode=this.inputMode;
   $('gestureInputMode').setAttribute('aria-pressed',String(this.inputMode==='gesture'));$('keyboardInputMode').setAttribute('aria-pressed',String(this.inputMode==='keyboard'));
   $('gameInputModeLabel').textContent=this.inputMode==='gesture'?'手势模式':'键盘模式';
-  $('inputModeSummary').textContent=this.inputMode==='gesture'?'整首只用双手：左手数字选和弦，右手张掌挥动扫弦，单独伸食指捏合拨弦。':'整首只用键盘：1–6选和弦；↓/↑下扫/上扫；U I O J K L拨6–1弦；空格停音；按住Shift发短音。';
-  $('pickingHint').textContent=this.inputMode==='gesture'?'右手只伸食指，把指尖移到画面中的弦线，等弦高亮后捏合；松开再拨。':'右手六个弦键分两排：U I O＝6、5、4弦；J K L＝3、2、1弦。回车合拨3、2、1弦。';
+  $('inputModeSummary').textContent=this.inputMode==='gesture'?'左手数字选和弦；右手张掌扫弦，轻收手指拨弦。开启摄像头后自动准备。':'整首只用键盘：1–6选和弦；↓/↑下扫/上扫；U I O J K L拨6–1弦；空格停音；按住Shift发短音。';
+  $('pickingHint').textContent=this.inputMode==='gesture'?'轻收对应手指就拨响：拇指＝当前和弦低音，食指＝3弦，中指＝2弦，无名指＝1弦。手不需要对准画面，松开手指后可再拨。':'右手六个弦键分两排：U I O＝6、5、4弦；J K L＝3、2、1弦。回车合拨3、2、1弦。';
   $('scoreReadingGuide').textContent=this.inputMode==='gesture'?'这是手势谱。先按左手提示选和弦，再从左到右看每拍：上格是拍头，下格是半拍后。整首无需键盘。':'这是键盘谱。先按左手和弦键，再从左到右看每拍：上格是拍头，下格是半拍后。整首无需摄像头。';
-  $('modeOperationSummary').textContent=this.inputMode==='gesture'?'张掌上下挥动＝扫弦；食指定位后捏合＝单弦；张掌后合拳＝高音三弦合拨。':'↓下扫、↑上扫；U I O / J K L逐弦；回车合拨高音三弦。';
+  $('modeOperationSummary').textContent=this.inputMode==='gesture'?'张掌上下挥动扫弦。拇指拨低音，食指、中指、无名指分别拨3、2、1弦。':'↓下扫、↑上扫；U I O / J K L逐弦；回车合拨高音三弦。';
   $('playChord').querySelector('span').textContent=this.inputMode==='gesture'?'张掌下挥，弹下扫':'下扫';$('playChord').querySelector('kbd').textContent='↓';
   $('cutSound').querySelector('kbd').textContent='空格';$('palmMute').querySelector('kbd').textContent='Shift';
-  $('stageHint').textContent=this.inputMode==='gesture'?'左手选和弦 · 右手挥动/捏合发声 · OK停音':'键盘模式 · 左手数字选和弦 · 右手按键发声';
-  for(const card of $('chordCards').children)card.querySelector('.card-key span').textContent=this.inputMode==='gesture'?this.mapHands('左手手势'):'和弦键';$('chordModeHint').textContent=this.inputMode==='gesture'?this.mapHands('左手比数字选和弦'):'左手按数字选和弦，右手发声才响';$('inputModeSummary').textContent=this.mapHands($('inputModeSummary').textContent);$('pickingHint').textContent=this.mapHands($('pickingHint').textContent);$('scoreReadingGuide').textContent=this.mapHands($('scoreReadingGuide').textContent);this.setControlsLocked(this.game?.active??false);this.renderHelp();this.modeChanged('unified');
+  $('stageHint').textContent=this.inputMode==='gesture'?'左手选和弦，右手挥动扫弦或轻收手指拨弦':'键盘模式 · 左手数字选和弦 · 右手按键发声';
+  for(const card of $('chordCards').children)card.querySelector('.card-key span').textContent=this.inputMode==='gesture'?this.mapHands('左手手势'):'和弦键';$('chordModeHint').textContent=this.inputMode==='gesture'?this.mapHands('左手比数字选和弦'):'左手按数字选和弦，右手发声才响';$('inputModeSummary').textContent=this.mapHands($('inputModeSummary').textContent);$('pickingHint').textContent=this.mapHands($('pickingHint').textContent);$('scoreReadingGuide').textContent=this.mapHands($('scoreReadingGuide').textContent);$('songbookHeading').textContent=this.inputMode==='gesture'?'歌词与手势谱':'歌词与键盘谱';this.setControlsLocked(this.game?.active??false);this.renderHelp();this.modeChanged('unified');
  }
  setControlsLocked(locked){
   $('gestureInputMode').disabled=locked;$('keyboardInputMode').disabled=locked;
@@ -66,9 +66,9 @@ export class Studio{
  }
  renderHelp(){
   $('helpModeName').textContent=this.inputMode==='gesture'?'手势模式：双手弹完整首歌':'键盘模式：键盘弹完整首歌';
-  const steps=this.inputMode==='gesture'?['开启摄像头，让双手完整入镜。左手举1根食指，等C标签亮起。','右手五指张开，向下挥动，听到一次下扫；向上挥动，听到上扫。','右手只伸食指，指向第5弦，等弦高亮后拇指食指捏合。松开，再捏可再拨。','右手做OK：拇指食指接触，另外三指张开，立即停止余音。']:['左手按1，选中C和弦。按键只换和弦，右手弹奏时才发声。','右手按↓下一扫，按↑上一扫，每按一次只弹一次。','按I拨第5弦。U I O拨6、5、4弦；J K L拨3、2、1弦。','按空格立即停止余音。按住Shift再弹是闷音，松开Shift恢复自然延音。'];
+  const steps=this.inputMode==='gesture'?['开启摄像头，让双手完整入镜。左手举1根食指，等C标签亮起。','右手五指张开，向下挥动，听到一次下扫；向上挥动，听到上扫。','右手拇指从外侧向掌心轻收，拨响C的低音5弦。松开再拨；食指、中指、无名指分别拨3、2、1弦。','右手做OK：拇指食指接触，另外三指张开，立即停止余音。']:['左手按1，选中C和弦。按键只换和弦，右手弹奏时才发声。','右手按↓下一扫，按↑上一扫，每按一次只弹一次。','按I拨第5弦。U I O拨6、5、4弦；J K L拨3、2、1弦。','按空格立即停止余音。按住Shift再弹是闷音，松开Shift恢复自然延音。'];
   $('helpSteps').replaceChildren(...steps.map(t=>el('li','',this.mapHands(t))));
-  $('helpExtraActions').textContent=this.inputMode==='gesture'?'合拨：张掌后合拳，一次拨响3、2、1弦。闷音：V保持半秒切换短音状态，松开后再做V可切回；可在预备拍中准备。':'合拨：按回车，一次拨响3、2、1弦；也可同时按J、K、L。闷音：按住Shift时弹出的音更短，松开恢复。';
+  $('helpExtraActions').textContent=this.inputMode==='gesture'?'合拨：食指、中指、无名指一起轻收，一次拨响3、2、1弦。闷音：V（拇指收起）保持半秒切换短音状态，松开后再做V可切回；可在预备拍中准备。':'合拨：按回车，一次拨响3、2、1弦；也可同时按J、K、L。闷音：按住Shift时弹出的音更短，松开恢复。';
  }
  makeBeatGrid(events,meter,chordForStep){
   const m=METERS[meter],grid=el('div','beat-grid');grid.style.setProperty('--beats',m.beats);
@@ -77,10 +77,12 @@ export class Studio{
   }return grid;
  }
  renderRhythm(){const p=getPattern(this.pattern),m=METERS[p.meter];$('rhythmDescription').textContent='每拍先做上格，再做下格。“等，不弹”会保留余音。'+p.description;$('rhythmMeter').textContent=p.meter+' · 每小节 '+m.beats+(p.meter==='6/8'?' 大拍':' 拍');$('rhythmGrid').replaceChildren(this.makeBeatGrid(p.events,p.meter,()=>CHORDS[this.getChord()].name));}
- renderStrings(){const chord=this.getChord();for(const b of $('stringButtons').children){const string=Number(b.dataset.string),midi=stringMidi(chord,string);b.disabled=this.inputMode!=='keyboard'||midi===null;b.classList.toggle('unplayable',midi===null);b.setAttribute('aria-pressed',String(string===this.selectedString));b.setAttribute('aria-label',midi===null?`${string}弦，当前和弦不弹`:`第${string}弦，${noteName(midi)}`);b.querySelector('.string-note').textContent=midi===null?'不弹':noteName(midi);}for(const line of $('pickGuide').children){const s=Number(line.dataset.string);line.classList.toggle('active',s===this.selectedString);line.classList.toggle('unplayed',stringMidi(chord,s)===null);}}
+ renderStrings(){
+  const chord=this.getChord(),name=CHORDS[chord].name,hand=this.inputMode==='gesture';
+  for(const b of $('stringButtons').children){const string=Number(b.dataset.string),midi=stringMidi(chord,string),finger=gestureFinger(string,name);b.hidden=hand&&!finger;b.disabled=hand||midi===null;b.classList.toggle('unplayable',midi===null);b.setAttribute('aria-pressed',String(string===this.selectedString));b.setAttribute('aria-label',midi===null?`${string}弦，当前和弦不弹`:`第${string}弦，${noteName(midi)}`);b.querySelector('.string-name').textContent=hand?finger:string+'弦';b.querySelector('.string-note').textContent=midi===null?'不弹':hand?(string>=4?'低音 · ':'')+string+'弦':noteName(midi);}
+ }
  chooseString(string){if(Number.isInteger(string)&&string>=1&&string<=6){this.selectedString=string;this.renderStrings();}}
- modeChanged(){this.showStringGuide(false);}
- showStringGuide(pointer){$('pickGuide').hidden=!(pointer&&this.inputMode==='gesture'&&$('cameraStage').classList.contains('camera-on'));}
+ modeChanged(){}
  onChordChange(previous,next,{fromScore=false}={}){this.guitar.generation++;if(this.guitar.ctx){this.guitar.cancelPending('manual',this.guitar.ctx.currentTime+.015);for(const v of this.guitar.voices)if(v.start<=this.guitar.ctx.currentTime&&v.midi!==stringMidi(next,v.string))this.guitar.stopVoice(v,this.guitar.ctx.currentTime,.02);}this.renderStrings();this.renderRhythm();if(this.mode==='loop'&&!fromScore)this.transport.reschedule();this.updateExpected();}
  acceptChord(index,source){if(this.lessonStep===0&&index===0&&source===this.inputMode){this.lessonStep=1;this.renderLesson();}}
  observeHands(state){this.handState=state;if(state.selectionReady&&state.chord==='C')this.acceptChord(0,'gesture');}
@@ -99,13 +101,13 @@ export class Studio{
  renderMute(){$('palmMute').setAttribute('aria-pressed',String(this.muted));$('palmMute').querySelector('span').textContent=this.inputMode==='keyboard'?'按住发短音':this.muted?'短音已开 · V可关闭':'自然延音 · V开短音';$('cameraStage').classList.toggle('muted-mode',this.muted);}
  async begin(plan,mode,{loop=false}={}){
   if(mode!=='game'&&this.game.isOpen)this.game.close();this.stop();const token=++this.intent;$('captionText').textContent='正在准备音色…';
-  try{await this.guitar.ready();if(token!==this.intent)return;if(mode==='game'&&this.inputMode==='gesture'&&!this.handState?.cameraActive){this.toast('请先开启摄像头。');return;}this.mode=mode;$('autoPlay').checked=mode==='loop';$('demoScore').setAttribute('aria-pressed',String(mode==='demo'));$('practiceScore').setAttribute('aria-pressed',String(mode==='practice'));this.transport.start(plan,{bpm:Number($('tempo').value),loop,practice:['practice','game'].includes(mode)});if(mode==='game'){this.game.attach(plan);$('captionText').textContent=this.inputMode==='gesture'?'跟着拍点，用双手弹奏。':'跟着拍点，用键盘弹奏。';this.setControlsLocked(true);$('performanceSurface').focus({preventScroll:true});}}
+  try{await this.guitar.ready();if(token!==this.intent)return;if(mode==='game'&&this.inputMode==='gesture'&&!this.handState?.calibrated){this.toast('请先完成摄像头里的双手准备。');return;}this.mode=mode;$('autoPlay').checked=mode==='loop';$('demoScore').setAttribute('aria-pressed',String(mode==='demo'));$('practiceScore').setAttribute('aria-pressed',String(mode==='practice'));this.transport.start(plan,{bpm:Number($('tempo').value),loop,practice:['practice','game'].includes(mode)});if(mode==='game'){this.game.attach(plan);$('captionText').textContent=this.inputMode==='gesture'?'跟着拍点，用双手弹奏。':'跟着拍点，用键盘弹奏。';this.setControlsLocked(true);$('performanceSurface').focus({preventScroll:true});}}
   catch(e){console.error('Audio transport failed',e);if(token===this.intent){this.stop();this.toast(e.message||'未能开始，请重试。');}}
  }
  loop(){return this.begin(patternPlan(this.pattern),'loop',{loop:true});}
  stop(){this.intent++;this.transport?.stop();this.game?.stop();this.guitar.damp();this.mode='idle';$('autoPlay').checked=false;$('demoScore').setAttribute('aria-pressed','false');$('practiceScore').setAttribute('aria-pressed','false');$('captionText').textContent='左手定和弦，右手按拍发声。';$('scoreProgress').textContent=this.score?'已停止，可选择起始段落重新练。':'选择一首歌开始。';document.querySelectorAll('.beat-action.active,.score-bar.active').forEach(n=>n.classList.remove('active'));this.setControlsLocked(false);}
  finished(){if(this.mode==='game'){this.game.endSoon();return;}const mode=this.mode;this.mode='idle';$('autoPlay').checked=false;$('demoScore').setAttribute('aria-pressed','false');$('practiceScore').setAttribute('aria-pressed','false');$('captionText').textContent='本段结束。';$('scoreProgress').textContent=mode==='practice'?'练习结束，可再放慢一些。':'示范结束，可开始自己弹。';}
- async playGame(){if(!this.score)return;if(this.inputMode==='gesture'&&!this.handState?.cameraActive){$('gameFeedback').textContent='先开启左侧摄像头，让双手入镜，然后开始。';this.toast('手势模式需要先开启摄像头。');return;}this.endLesson();const plan=gamePlan(this.score,this.game.options);if(this.inputMode==='gesture'){const unsupported=buildTargets(plan).find(t=>!gestureCompatible(t));if(unsupported){this.toast('第'+(unsupported.bar+1)+'小节的合拨组合尚无对应手势。请选入门版或先改编该组合，整首仍用手势完成。');return;}}await this.begin(plan,'game');}
+ async playGame(){if(!this.score)return;if(this.inputMode==='gesture'&&!this.handState?.calibrated){$('gameFeedback').textContent='先开启摄像头，按提示做3个动作，双手就绪后再开始。';this.toast('开启摄像头，按提示完成双手自动准备。');return;}this.endLesson();const plan=gamePlan(this.score,this.game.options);if(this.inputMode==='gesture'){const unsupported=buildTargets(plan).find(t=>!gestureCompatible(t));if(unsupported){this.toast('第'+(unsupported.bar+1)+'小节的弦号超出当前手指分工。请选入门版或先改编，整首仍用手势完成。');return;}}await this.begin(plan,'game');}
  async pauseGame(){if(this.mode!=='game')return;if(this.transport.paused){const token=this.intent;await this.guitar.init();if(token===this.intent&&this.mode==='game'&&this.transport.paused){this.transport.resume();this.game.pause(false);$('performanceSurface').focus({preventScroll:true});}}else if(this.transport.running){this.transport.pause();this.guitar.damp();this.game.pause(true);}}
  gameFinished(){this.mode='idle';this.setControlsLocked(false);$('captionText').textContent='跟奏完成。';$('scoreProgress').textContent='可选择起始段落，再练一遍。';}
  step(info){
@@ -132,6 +134,6 @@ export class Studio{
  downloadScore(){if(!this.score)return;const blob=new Blob([JSON.stringify(this.score,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download=this.score.title.replace(/[\\/:*?"<>|]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
  startLesson(){if(this.game.isOpen)this.game.close();this.stop();this.lessonStep=0;$('lessonPanel').hidden=false;this.renderLesson();$('performanceSurface').scrollIntoView({block:'start',behavior:'smooth'});$('performanceSurface').focus({preventScroll:true});}
  endLesson(){this.lessonStep=null;$('lessonPanel').hidden=true;}
- renderLesson(){const tasks=this.inputMode==='gesture'?['左手只举食指，等 C 标签亮起。右手先不动。','保持左手的 C。右手五指张开，向下挥动一次。','只伸右手食指，指向第5弦，等高亮后捏合一下。','右手做 OK：拇指食指接触，另外三指张开，停住余音。']:['左手按数字 1，选 C 和弦。','右手按 ↓，下扫一次。','右手按 I，拨第5弦。','右手按空格，停住余音。'];$('lessonGoal').textContent=this.lessonStep>=4?'四步完成。你已经能选和弦、扫弦、拨弦和停音。':this.mapHands(tasks[this.lessonStep]);$('lessonProgress').textContent='入门练习 '+Math.min(4,this.lessonStep+1)+' / 4';$('lessonFeedback').textContent=this.lessonStep>=4?'✓ 完成，可开始练歌':'按提示完成后会自动进入下一步';$('lessonFeedback').className=this.lessonStep>=4?'is-good':'';$('lessonSong').hidden=this.lessonStep<4;}
+ renderLesson(){const tasks=this.inputMode==='gesture'?['左手只举食指，等 C 标签亮起。右手先不动。','保持左手的 C。右手五指张开，向下挥动一次。','右手拇指向掌心轻收一下，拨C的低音5弦，再松开。','右手做 OK：拇指食指接触，另外三指张开，停住余音。']:['左手按数字 1，选 C 和弦。','右手按 ↓，下扫一次。','右手按 I，拨第5弦。','右手按空格，停住余音。'];$('lessonGoal').textContent=this.lessonStep>=4?'四步完成。你已经能选和弦、扫弦、拨弦和停音。':this.mapHands(tasks[this.lessonStep]);$('lessonProgress').textContent='入门练习 '+Math.min(4,this.lessonStep+1)+' / 4';$('lessonFeedback').textContent=this.lessonStep>=4?'✓ 完成，可开始练歌':'按提示完成后会自动进入下一步';$('lessonFeedback').className=this.lessonStep>=4?'is-good':'';$('lessonSong').hidden=this.lessonStep<4;}
  lessonAction(input){if(this.lessonStep===null||this.lessonStep===0||this.lessonStep>=4)return;const h=this.handState,valid=input.source!=='gesture'||h?.selectionReady&&h.chord===input.chord&&input.at-h.time<.3;const correct=(this.lessonStep===3||valid&&input.chord==='C')&&(this.lessonStep===1?input.action==='down':this.lessonStep===2?input.action==='pluck'&&input.string===5:input.action==='cut');if(correct){this.lessonStep++;this.renderLesson();}else{$('lessonFeedback').className='is-bad';$('lessonFeedback').textContent='还差一点，按上面的提示再试一次。';}}
 }

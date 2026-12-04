@@ -1,7 +1,7 @@
 {
   "format": "air-chords-gesture-score",
   "version": 1,
-  "appVersion": "0.4.0",
+  "appVersion": "0.5.0",
   "bpmRange": [
     40,
     160
@@ -446,22 +446,24 @@
     "chords": "左手比1–5或拇指加小指的6，握拳保持和弦",
     "down": "右手张开，向下挥动",
     "up": "右手张开，向上挥动",
-    "pluck": "只伸右手食指定位弦线，拇指食指捏合",
-    "treble": "右手张掌后合拳，合拨3、2、1弦",
+    "pluck": "拇指轻收拨当前和弦低音；食指3弦、中指2弦、无名指1弦；松开再拨，无需瞄准画面",
+    "treble": "食指、中指、无名指一起轻收，合拨3、2、1弦",
     "cut": "右手OK：拇指食指接触，另外三指张开",
-    "palmMute": "右手V保持半秒切换短音状态；在乐句前准备"
+    "palmMute": "右手V（拇指收起）保持半秒切换短音状态；在乐句前准备"
   },
   "inputModes": [
     "gesture",
     "keyboard"
   ],
-  "gestureMultiStringGroups": [
-    [
-      3,
-      2,
-      1
-    ]
-  ],
+  "gesturePluck": {
+    "thumb": "current chord bass",
+    "index": 3,
+    "middle": 2,
+    "ring": 1,
+    "simultaneous": true,
+    "screenPositionIndependent": true,
+    "automaticPreparation": true
+  },
   "lyrics": {
     "vocalMode": [
       "vocal",

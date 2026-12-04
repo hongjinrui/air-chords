@@ -48,7 +48,7 @@ export function analyzeHand(points,{world,aspect=1,thumbThreshold=.28,previousTh
   const fingers=[thumb,...longFingers];
   const uncertain=longScores.filter(v=>v>.35&&v<.65).length;
   const quality=clipped||tooSmall?0:uncertain>=2?.45:clamp(.75+longScores.reduce((s,v)=>s+Math.abs(v-.5),0)*.1);
-  return {valid:quality>.5,quality,reason:clipped?'请让整只手进入画面':tooSmall?'请把手稍微靠近摄像头':uncertain>=2?'手势过渡中，保持原和弦':'',fingers,count:fingers.filter(Boolean).length,longScores,longOpen:longScores.filter(v=>v>.55).length,openness:longScores.reduce((s,v)=>s+v,0)/4,thumbMetric,imageSpan,palm:center(points)};
+  return {valid:quality>.5,geometryValid:!clipped&&!tooSmall,quality,reason:clipped?'请让整只手进入画面':tooSmall?'请把手稍微靠近摄像头':uncertain>=2?'手势过渡中，保持原和弦':'',fingers,count:fingers.filter(Boolean).length,longScores,longOpen:longScores.filter(v=>v>.55).length,openness:longScores.reduce((s,v)=>s+v,0)/4,thumbMetric,imageSpan,palm:center(points)};
 }
 export function fingerState(points,options){return analyzeHand(points,options).fingers??[false,false,false,false,false];}
 export function chordFromFingers(fingers){

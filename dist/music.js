@@ -1,5 +1,5 @@
-import {CHORDS,OPEN_STRINGS} from './gestures.js?v=4';
-import {getPattern,METERS} from './rhythms.js?v=4';
+import {CHORDS,OPEN_STRINGS} from './gestures.js?v=5';
+import {getPattern,METERS} from './rhythms.js?v=5';
 export function bassString(chordIndex){return 6-CHORDS[chordIndex].frets.findIndex(f=>f>=0);}
 export function stringMidi(chordIndex,string){if(!Number.isInteger(string)||string<1||string>6)return null;const i=6-string,f=CHORDS[chordIndex]?.frets[i];return f===undefined||f<0?null:OPEN_STRINGS[i]+f;}
 export function playableStrings(chordIndex){return [6,5,4,3,2,1].filter(s=>stringMidi(chordIndex,s)!==null);}

@@ -1,6 +1,6 @@
-import {CHORDS} from './gestures.js?v=4';
-import {METERS,PATTERNS,getPattern,actionLabel} from './rhythms.js?v=4';
-import {validateLyrics} from './lyrics.js?v=4';
+import {CHORDS} from './gestures.js?v=5';
+import {METERS,PATTERNS,getPattern,actionLabel} from './rhythms.js?v=5';
+import {validateLyrics} from './lyrics.js?v=5';
 const allowed=new Set(CHORDS.map(c=>c.name));
 const stringOK=s=>s==='bass'||Number.isInteger(s)&&s>=1&&s<=6;
 export function validateScore(data){

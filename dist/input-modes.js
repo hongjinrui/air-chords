@@ -1,7 +1,11 @@
-import {CHORDS} from './gestures.js?v=4';
+import {CHORDS} from './gestures.js?v=5';
 export const STRING_KEYS=['U','I','O','J','K','L'];
 export const KEYBOARD_BINDINGS={chords:'1–6',down:'ArrowDown',up:'ArrowUp',cut:'Space',palmMute:'Shift (hold)',treble:'Enter',strings:['U:6','I:5','O:4','J:3','K:2','L:1'],stop:'Escape'};
-export const GESTURE_BINDINGS={chords:'左手比1–5或拇指加小指的6，握拳保持和弦',down:'右手张开，向下挥动',up:'右手张开，向上挥动',pluck:'只伸右手食指定位弦线，拇指食指捏合',treble:'右手张掌后合拳，合拨3、2、1弦',cut:'右手OK：拇指食指接触，另外三指张开',palmMute:'右手V保持半秒切换短音状态；在乐句前准备'};
+export const GESTURE_BINDINGS={chords:'左手比1–5或拇指加小指的6，握拳保持和弦',down:'右手张开，向下挥动',up:'右手张开，向上挥动',pluck:'拇指轻收拨当前和弦低音；食指3弦、中指2弦、无名指1弦；松开再拨，无需瞄准画面',treble:'食指、中指、无名指一起轻收，合拨3、2、1弦',cut:'右手OK：拇指食指接触，另外三指张开',palmMute:'右手V（拇指收起）保持半秒切换短音状态；在乐句前准备'};
+export function gestureFinger(string,chord='C'){
+ const bass=6-CHORDS.find(c=>c.name===chord).frets.findIndex(f=>f>=0);
+ return string===bass?'拇指':({3:'食指',2:'中指',1:'无名指'}[string]??null);
+}
 export function keyboardCommand(event){
  if(event.ctrlKey||event.metaKey||event.altKey||event.repeat)return null;
  const code=event.code;
@@ -23,7 +27,10 @@ export function rightInstruction(event,mode,{chord='C',short=false}={}){
  }
  if(event.action==='cut')return short?'做OK停音':'右手做 OK，立即止住余音';
  if(event.action==='down'||event.action==='up')return (muted?(short?'闷音·':'先用 V 开启闷音，再'):'')+(short?(event.action==='down'?'张掌下挥':'张掌上挥'):(event.action==='down'?'右手张开，向下挥':'右手张开，向上挥'));
- if(strings.length>1)return short?'合拳合拨':`右手张掌后合拳，合拨 ${strings.join('、')} 弦`;
- return (muted&&!short?'先用 V 开启闷音；':'')+(short?'捏合'+strings[0]+'弦':`右手只伸食指，指向第 ${strings[0]} 弦，拇指食指捏合`);
+ const fingers=strings.map(s=>gestureFinger(s,chord));
+ if(fingers.some(f=>!f))return '此弦号需先改编';
+ const prefix=muted?(short?'闷音·':'闷音状态下，'):'';
+ if(strings.length>1)return prefix+(short?'合拨'+strings.join('+'):`右手${fingers.join('、')}一起轻收，合拨 ${strings.join('、')} 弦`);
+ return prefix+(short?fingers[0]+strings[0]+'弦':`右手${fingers[0]}轻收，拨${strings[0]>=4?'低音 ':''}第 ${strings[0]} 弦；松开再拨`);
 }
-export function gestureCompatible(target){return target.action!=='pluck'||target.strings.length===1||target.strings.length===3&&[1,2,3].every(s=>target.strings.includes(s));}
+export function gestureCompatible(target){return target.action!=='pluck'||target.strings.length>0&&target.strings.every(s=>gestureFinger(s,target.chord));}

@@ -1,5 +1,5 @@
-import {CHORDS} from './gestures.js?v=4';
-import {scorePlan} from './scores.js?v=4';
+import {CHORDS} from './gestures.js?v=5';
+import {scorePlan} from './scores.js?v=5';
 
 export function gamePlan(score,{difficulty='easy',startBar=0}={}){
  const plan=scorePlan(score,{countIn:true,startBar});
