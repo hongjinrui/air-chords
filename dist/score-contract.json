@@ -1,7 +1,7 @@
 {
   "format": "air-chords-gesture-score",
   "version": 1,
-  "appVersion": "0.3.0",
+  "appVersion": "0.4.0",
   "bpmRange": [
     40,
     160
@@ -427,25 +427,70 @@
   ],
   "keys": {
     "chords": "1–6",
+    "down": "ArrowDown",
+    "up": "ArrowUp",
+    "cut": "Space",
+    "palmMute": "Shift (hold)",
+    "treble": "Enter",
     "strings": [
-      "Q:6",
-      "W:5",
-      "E:4",
-      "R:3",
-      "T:2",
-      "Y:1"
+      "U:6",
+      "I:5",
+      "O:4",
+      "J:3",
+      "K:2",
+      "L:1"
     ],
-    "up": "A",
-    "play": "Space",
-    "cut": "X",
-    "palmMute": "M",
     "stop": "Escape"
   },
   "gestures": {
-    "cut": "扫弦模式：OK 手势",
-    "palmMute": "V 手势保持半秒切换",
-    "pluck": "逐弦模式：食指定位，拇指食指捏合",
-    "hold": "左手握拳保留和弦",
-    "dm": "左手拇指与小指，其余收起"
+    "chords": "左手比1–5或拇指加小指的6，握拳保持和弦",
+    "down": "右手张开，向下挥动",
+    "up": "右手张开，向上挥动",
+    "pluck": "只伸右手食指定位弦线，拇指食指捏合",
+    "treble": "右手张掌后合拳，合拨3、2、1弦",
+    "cut": "右手OK：拇指食指接触，另外三指张开",
+    "palmMute": "右手V保持半秒切换短音状态；在乐句前准备"
+  },
+  "inputModes": [
+    "gesture",
+    "keyboard"
+  ],
+  "gestureMultiStringGroups": [
+    [
+      3,
+      2,
+      1
+    ]
+  ],
+  "lyrics": {
+    "vocalMode": [
+      "vocal",
+      "instrumental"
+    ],
+    "sources": [
+      "user-provided",
+      "public-domain",
+      "licensed",
+      "original"
+    ],
+    "alignment": "phrase",
+    "maxCues": 512,
+    "maxTextLength": 300,
+    "cueIndices": "zero-based bar and step; end excluded"
+  },
+  "gameplay": {
+    "direction": "left-to-right",
+    "difficulties": [
+      "easy",
+      "score"
+    ],
+    "judges": [
+      "timing",
+      "chord",
+      "action",
+      "string",
+      "palmMute"
+    ],
+    "inputModeLockedDuringRun": true
   }
 }

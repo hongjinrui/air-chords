@@ -10,7 +10,56 @@ DEFAULT_CONTRACT = pathlib.Path(__file__).resolve().parents[1] / 'assets' / 'sco
 def load_json(path):
     return json.loads(sys.stdin.read() if str(path) == '-' else pathlib.Path(path).read_text(encoding='utf-8-sig'))
 
-def validate(data, contract):
+def validate_lyrics(data, meter, allow_legacy=False):
+    errors = []
+    mode, lyrics = data.get('vocalMode'), data.get('lyrics')
+    if mode not in ['vocal', 'instrumental'] and not (allow_legacy and mode is None):
+        errors.append('新谱必须标明vocalMode：vocal（歌曲）或instrumental（纯音乐）。')
+    if mode == 'vocal' and not lyrics:
+        errors.append('歌曲谱必须包含带拍点的歌词，不能省略歌词。')
+    if 'lyrics' not in data:
+        return errors
+    if not isinstance(lyrics, dict):
+        return errors + ['lyrics需为对象。']
+    if mode == 'instrumental':
+        errors.append('纯音乐不应包含演唱歌词。')
+    for field in ['language', 'version']:
+        value = lyrics.get(field)
+        if not isinstance(value, str) or not value.strip() or len(value) > 160:
+            errors.append('歌词' + field + '需为1–160字。')
+    if lyrics.get('source') not in ['user-provided', 'public-domain', 'licensed', 'original']:
+        errors.append('歌词需标明素材来源。')
+    if 'sourceUrl' in lyrics and (not isinstance(lyrics['sourceUrl'], str) or urlparse(lyrics['sourceUrl']).scheme not in ['http', 'https']):
+        errors.append('歌词来源需为http/https地址。')
+    cues = lyrics.get('cues')
+    if not isinstance(cues, list) or not 1 <= len(cues) <= 512:
+        return errors + ['歌词cues需为1–512项数组。']
+    bars = data.get('bars')
+    if not meter or not isinstance(bars, list):
+        return errors
+    size, previous = len(meter['labels']), 0
+    for index, cue in enumerate(cues):
+        at = f'第{index+1}句歌词：'
+        if not isinstance(cue, dict):
+            errors.append(at + '内容无效。')
+            continue
+        bar, step = cue.get('bar'), cue.get('step', 0)
+        end_bar, end_step = cue.get('endBar', bar), cue.get('endStep', size)
+        if any(type(v) is not int for v in [bar, step, end_bar, end_step]) or not 0 <= bar < len(bars) or not 0 <= end_bar < len(bars) or not 0 <= step < size or not 0 <= end_step <= size:
+            errors.append(at + '起止小节或拍点无效。')
+            continue
+        start, end = bar*size+step, end_bar*size+end_step
+        if start < previous or end <= start or end > len(bars)*size:
+            errors.append(at + '歌词需按时间排序，不重叠，且不能越过全曲。')
+        previous = end
+        text = cue.get('text')
+        if not isinstance(text, str) or not text.strip() or len(text) > 300:
+            errors.append(at + '文字需为1–300字。')
+        if 'translation' in cue and (not isinstance(cue['translation'], str) or len(cue['translation']) > 300):
+            errors.append(at + '译文最多300字。')
+    return errors
+
+def validate(data, contract, allow_legacy=False):
     errors = []
     if not isinstance(data, dict):
         return ['谱面必须是 JSON 对象。']
@@ -36,6 +85,7 @@ def validate(data, contract):
         errors.append('sourceUrl需为http/https地址。')
     if not meter:
         return errors
+    errors.extend(validate_lyrics(data, meter, allow_legacy))
     chords = {c['name']: c for c in contract['chords']}
     patterns = {p['id']: p for p in contract['patterns']}
     size = len(meter['labels'])
@@ -100,10 +150,11 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('score')
     parser.add_argument('--contract', default=str(DEFAULT_CONTRACT))
+    parser.add_argument('--allow-legacy', action='store_true', help='Only for migrating older scores without vocalMode.')
     args = parser.parse_args()
     try:
         data, contract = load_json(args.score), load_json(args.contract)
-        errors = validate(data, contract)
+        errors = validate(data, contract, args.allow_legacy)
     except (OSError, ValueError) as error:
         print(str(error), file=sys.stderr)
         return 1

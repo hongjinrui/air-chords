@@ -1,5 +1,5 @@
-import {CHORDS,OPEN_STRINGS} from './gestures.js?v=3';
-import {getPattern,METERS} from './rhythms.js?v=3';
+import {CHORDS,OPEN_STRINGS} from './gestures.js?v=4';
+import {getPattern,METERS} from './rhythms.js?v=4';
 export function bassString(chordIndex){return 6-CHORDS[chordIndex].frets.findIndex(f=>f>=0);}
 export function stringMidi(chordIndex,string){if(!Number.isInteger(string)||string<1||string>6)return null;const i=6-string,f=CHORDS[chordIndex]?.frets[i];return f===undefined||f<0?null:OPEN_STRINGS[i]+f;}
 export function playableStrings(chordIndex){return [6,5,4,3,2,1].filter(s=>stringMidi(chordIndex,s)!==null);}
@@ -28,5 +28,6 @@ export class Guitar{
  }
  clickAt(time,strong=false){if(!this.ctx)return;const c=this.ctx,osc=c.createOscillator(),gain=c.createGain();osc.frequency.value=strong?1200:820;gain.gain.setValueAtTime(.045,time);gain.gain.exponentialRampToValueAtTime(.0001,time+.035);osc.connect(gain);gain.connect(c.destination);osc.start(time);osc.stop(time+.04);osc.onended=()=>{osc.disconnect();gain.disconnect();};}
  async pluck(chordIndex,string,{palmMute=false}={}){const gen=this.generation;await this.ready();if(gen!==this.generation)return false;return this.noteAt(chordIndex,string,this.ctx.currentTime+.012,{palmMute,group:'manual'});}
+ async pluckGroup(chordIndex,strings,{palmMute=false}={}){const gen=this.generation;await this.ready();if(gen!==this.generation||strings.some(s=>stringMidi(chordIndex,s)===null))return false;this.actionAt({action:'pluck',strings},this.ctx.currentTime+.012,{chordIndex,palmMute,group:'manual'});return true;}
  async play(chordIndex,{mode='strum',bpm=84,direction='down',palmMute=false,patternId='arp-8'}={}){const gen=this.generation;await this.ready();if(gen!==this.generation)return 0;this.cancelPending('manual',this.ctx.currentTime+.01);const t=this.ctx.currentTime+.015;if(mode==='strum'){this.actionAt({action:direction,accent:true},t,{chordIndex,palmMute,group:'manual'});return palmMute?.2:.6;}const p=getPattern(patternId),m=METERS[p.meter],step=60/bpm/m.division;for(const e of p.events)this.actionAt(e,t+e.step*step,{chordIndex,palmMute,group:'manual'});return m.beats*60/bpm;}
 }

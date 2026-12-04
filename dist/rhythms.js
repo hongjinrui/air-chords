@@ -31,6 +31,9 @@ export class AudioTransport{
   }
   const run=this.runId;this.timer=this.setTimer(()=>{if(run===this.runId)this.pump();},this.interval);
  }
- reschedule({bpm=this.bpm}={}){if(!this.running)return;const now=this.context().currentTime,phase=(now-this.startTime)/this.stepSeconds;this.onCancel(now+.02,false);this.clearTimer(this.timer);for(const t of this.visualTimers)this.clearTimer(t);this.visualTimers.clear();this.bpm=bpm;this.stepSeconds=60/bpm/this.plan.division;this.startTime=now-phase*this.stepSeconds;this.nextOrdinal=Math.max(0,Math.ceil(phase+.025/this.stepSeconds));this.runId++;this.pump();}
- stop(){this.running=false;this.runId++;if(this.timer!==null)this.clearTimer(this.timer);this.timer=null;for(const t of this.visualTimers)this.clearTimer(t);this.visualTimers.clear();this.onCancel(this.context()?.currentTime??0,true);}
+ reschedule({bpm=this.bpm}={}){if(this.paused){this.bpm=bpm;this.stepSeconds=60/bpm/this.plan.division;return;}if(!this.running)return;const now=this.context().currentTime,phase=(now-this.startTime)/this.stepSeconds;this.onCancel(now+.02,false);this.clearTimer(this.timer);for(const t of this.visualTimers)this.clearTimer(t);this.visualTimers.clear();this.bpm=bpm;this.stepSeconds=60/bpm/this.plan.division;this.startTime=now-phase*this.stepSeconds;this.nextOrdinal=Math.max(0,Math.ceil(phase+.025/this.stepSeconds));this.runId++;this.pump();}
+ get position(){return this.paused?this.pausedPhase:(this.context()?.currentTime-this.startTime)/this.stepSeconds;}
+ pause(){if(!this.running)return;const phase=this.position;this.stop();this.pausedPhase=phase;this.paused=true;}
+ resume(){if(!this.paused)return;const phase=this.pausedPhase;this.paused=false;this.running=true;this.startTime=this.context().currentTime-phase*this.stepSeconds;this.nextOrdinal=Math.max(0,Math.ceil(phase+.025/this.stepSeconds));this.runId++;this.pump();}
+ stop(){this.running=false;this.paused=false;this.pausedPhase=null;this.runId++;if(this.timer!==null)this.clearTimer(this.timer);this.timer=null;for(const t of this.visualTimers)this.clearTimer(t);this.visualTimers.clear();this.onCancel(this.context()?.currentTime??0,true);}
 }

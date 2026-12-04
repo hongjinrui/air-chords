@@ -1,5 +1,6 @@
-import {CHORDS} from './gestures.js?v=3';
-import {METERS,PATTERNS,getPattern,actionLabel} from './rhythms.js?v=3';
+import {CHORDS} from './gestures.js?v=4';
+import {METERS,PATTERNS,getPattern,actionLabel} from './rhythms.js?v=4';
+import {validateLyrics} from './lyrics.js?v=4';
 const allowed=new Set(CHORDS.map(c=>c.name));
 const stringOK=s=>s==='bass'||Number.isInteger(s)&&s>=1&&s<=6;
 export function validateScore(data){
@@ -25,6 +26,7 @@ export function validateScore(data){
  });
  if(data.notes!==undefined&&(!Array.isArray(data.notes)||data.notes.length>12||data.notes.some(n=>typeof n!=='string'||n.length>300)))errors.push('说明最多12条，每条最多300字。');
  if(data.sourceUrl!==undefined&&(typeof data.sourceUrl!=='string'||!/^https?:\/\//.test(data.sourceUrl)))errors.push('来源需为 http/https 地址。');
+ errors.push(...validateLyrics(data,meter));
  if(errors.length)return {valid:false,errors};
  if(meter&&Array.isArray(data.bars))for(const [index,bar]of data.bars.entries()){
   if(!bar||typeof bar!=='object')continue;const at=`第 ${index+1} 小节：`;let previous=-1;
@@ -38,10 +40,11 @@ export function validateScore(data){
 }
 export function barEvents(bar){return bar.events??getPattern(bar.pattern).events;}
 export function chordAtStep(bar,step){let chord=bar.chord;for(const change of [...(bar.changes??[])].sort((a,b)=>a.step-b.step))if(change.step<=step)chord=change.chord;return chord;}
-export function scorePlan(score,{countIn=false}={}){
+export function scorePlan(score,{countIn=false,startBar=0}={}){
  const result=validateScore(score);if(!result.valid)throw new Error(result.errors.slice(0,3).join(' '));const meter=METERS[score.meter],steps=[];
- if(countIn)meter.labels.forEach((label,localStep)=>steps.push({bar:-1,localStep,label,chord:score.bars[0].chord,events:[],countIn:true}));
- score.bars.forEach((bar,index)=>meter.labels.forEach((label,localStep)=>steps.push({bar:index,localStep,label,chord:chordAtStep(bar,localStep),pattern:bar.pattern??'custom',events:barEvents(bar).filter(e=>e.step===localStep)})));
+ if(!Number.isInteger(startBar)||startBar<0||startBar>=score.bars.length)throw new Error('起始小节无效。');
+ if(countIn)meter.labels.forEach((label,localStep)=>steps.push({bar:-1,localStep,label,chord:score.bars[startBar].chord,events:[],countIn:true}));
+ score.bars.slice(startBar).forEach((bar,i)=>meter.labels.forEach((label,localStep)=>steps.push({bar:startBar+i,localStep,label,chord:chordAtStep(bar,localStep),pattern:bar.pattern??'custom',events:barEvents(bar).filter(e=>e.step===localStep)})));
  return {meter:score.meter,division:meter.division,steps};
 }
 export function scoreRows(score){const m=METERS[score.meter];return score.bars.map((bar,i)=>({number:i+1,section:bar.section??'',left:[{step:0,chord:bar.chord},...(bar.changes??[])].map(c=>{const beat=Math.floor(c.step/m.division)+1,sub=c.step%m.division,where=sub?(m.division===2?`第${beat}拍后半拍`:`第${beat}大拍第${sub+1}分拍`):`第${beat}拍`;return `${CHORDS.findIndex(h=>h.name===c.chord)+1} ${c.chord}${c.step?'（'+where+'）':''}`;}).join(' / '),right:m.labels.map((_,step)=>barEvents(bar).filter(e=>e.step===step).map(actionLabel).join('+')||'—')}));}

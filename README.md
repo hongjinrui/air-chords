@@ -1,106 +1,89 @@
 # 空气吉他 · Air Chords
 
-用摄像头手势选择和弦、扫弦和逐弦拨奏，也能只用键盘或鼠标弹。参考用户指定的 [Bilibili 视频](https://www.bilibili.com/video/BV17nnr6YEjZ/) 制作的独立实现，原视频作者不隶属于本项目。
+[打开演奏网页](https://air-chords-27463.smartladybird2.chatgpt.site/) · [GitHub](https://github.com/hongjinrui/air-chords)（目前均保留私人访问范围）
 
-[打开演奏网页](https://air-chords-27463.smartladybird2.chatgpt.site/)（当前保留私人访问权限）。
+用手势或键盘弹和弦伴奏。先选一种演奏方式，整首保持该方式。左手选择和弦，右手到拍点再发声；换和弦本身不会自动出声。
 
-[GitHub 源码仓库](https://github.com/hongjinrui/air-chords)（私有仓库）。
+## 第一次怎么弹
 
-## 先弹出声音
+1. 选择「手势模式」或「键盘模式」。
+2. 点「先练4步」，实际完成：选C、下扫、拨第5弦、停音。每一步做对后才进入下一步。
+3. 选择一首歌，先听示范，再进入「滚动跟奏」。新手先选「入门」，熟悉后选「原谱」。
 
-1. 打开网页，点击和弦卡片或按空格，浏览器会在首次操作后开启声音。
-2. 使用摄像头时，左手数字手势 1–6 对应 C、G、Am、F、Em、Dm。6 用拇指＋小指；握拳保留原和弦。
-3. 右手先张开，再握拳弹奏；也可选择「上下扫弦」或「逐弦拨奏」。识别角色相反时点「交换左右手」。
+## 两种独立操作
 
-摄像头识别和手势谱导入均在浏览器本机处理，不录制、不上传摄像头画面，也不请求麦克风权限。校准、灵敏度、闷音等设置只存储在本机。
-
-## 奏法与快捷键
-
-| 操作 | 手势 | 键盘 / 页面 |
+| 要做什么 | 手势模式 | 键盘模式 |
 |---|---|---|
-| 选和弦 | 左手 1–6 | 数字 1–6；点击和弦卡片会同时弹奏 |
-| 下扫 / 分解 | 右手张开再握拳 | 空格，按当前弹奏方式发声 |
-| 上下扫弦 | 选择上下扫弦模式，再上下挥动 | A 上扫；空格下扫 |
-| 切音 | 扫弦模式做 OK 手势：拇指食指捏合，另外三指伸直 | X 或「切音」；立即停止余音 |
-| 闷音 | V 手势保持半秒；松开后才可再次切换 | M 或「闷音」；后续发声短促、音色柔和 |
-| 逐弦拨奏 | 选逐弦模式，食指定位画面弦线，拇指食指捏合；松开再拨 | Q W E R T Y 对应 6–1 弦；也可点弦 |
-| 停止伴奏 | — | Esc 或谱面「停止」 |
+| 选择C、G、Am、F、Em、Dm | 左手比1、2、3、4、5、6；6为拇指＋小指；握拳保持和弦 | 左手按数字1–6 |
+| 下扫 / 上扫 | 右手五指张开，向下 / 上挥动 | ↓ / ↑ |
+| 拨一根弦 | 只伸右手食指指向画面弦线，等该弦高亮后拇指食指捏合；松开再拨 | U I O拨6、5、4弦；J K L拨3、2、1弦 |
+| 合拨高音三弦 | 张掌后合拳，一次拨3、2、1弦 | 回车；或同时按J、K、L |
+| 停住余音 | OK：拇指食指接触，另外三指张开 | 空格 |
+| 闷音 / 短音 | V保持半秒开启/关闭短音状态，在预备拍或乐句间准备 | 按住Shift再弹，松开恢复自然延音 |
+| 空拍 | 保持，不做发声动作，余音自然延续 | 不按发声键 |
 
-6 弦是最低音，1 弦是最高音。逐弦拨奏发出当前和弦指法对应的音；当前和弦不弹的弦会禁用。捏合过程中锁定弦号，避免手指靠拢时跳弦。OK 切音在逐弦模式中让位给捏合拨弦，此时仍可用 X 或页面切音。
+输入在入口隔离。手势模式的演奏按键不会发声或计分；键盘模式不接收摄像头的演奏动作。跟奏进行中锁定输入方式，停止后才能切换。手势的含义固定，不根据谱面期待的动作自动切换识别子模式。左右手互换后，页面提示随之改变。
 
-## 七种常用节奏
+6弦最低、1弦最高。逐弦发出当前预设和弦的指法音，未提供自由品位输入。手势多弦合拨当前支持3、2、1弦；导入其他组合的谱面时先检查可执行性，不能在一首歌中要求改用按键代替。
 
-页面提供一小节试听、节拍器和循环伴奏；换和弦和调速会保持拍点。节奏用音频时钟提前安排，减少页面计时器抖动造成的不齐。
+## 滚动跟奏
 
-| 节奏型 | 拍号 | 右手动作 / 用途 |
-|---|---|---|
-| 四拍入门 | 4/4 | 每拍一下扫 |
-| 流行八分 | 4/4 | 下 — 下 上 — 上 下 上 |
-| 流行切音 | 4/4 | 下 — 切 上 下 — 切 上 |
-| 八分闷扫 | 4/4 | 每半拍交替下、上，短促闷音 |
-| 八分分解 | 4/4 | 低音、3、2、3、1、3、2、3 弦 |
-| 三拍圆舞曲 | 3/4 | 低音；3＋2＋1弦；3＋2＋1弦 |
-| 六八摇摆 | 6/8 | 低音、3、2、1、2、3弦；每小节两大拍 |
+摄像头区域和滚动提示放在一起。卡片从左向右移动，到竖直判定线时做动作；上方直接写当前方式的左右手操作，下方显示当前歌词、译意及下一句。
 
-「—」只表示不发新音，已有声音自然延续；「切」会停止余音；「闷」让新发出的声音缩短。多弦同拍的预设可由自动示范演奏，手动练习时可用页面分解或自行逐弦简化，单次捏合只拨一弦。
+- 入门：每个正拍自然下扫，保留停音，先练和弦与节拍。
+- 原谱：按谱面检查下扫、上扫、具体弦号、合拨和短音。
+- 同时检查拍点、实际和弦、动作和弦号；正确绿色，错误或漏弹红色，并显示原因。手势还检查双手是否入镜、和弦是否稳定。
+- 示范音频不计为玩家动作，持续捏合或长按不能反复刷分。
+- 可从指定段落开始、调速、暂停和继续。手势识别总偏晚时，可调整延迟补偿；默认80 ms，只影响判定对齐。
 
-## 看得懂的歌曲手势谱
+跟奏时只提供节拍器，歌曲由玩家自己弹。自动示范和自动节奏试听是独立功能。
 
-谱库已放入四首新编简化伴奏。人声或哼唱负责旋律，手势负责伴奏；谱面标出左手数字、换和弦拍点，以及右手每一格的动作。每次开始先有一小节预备拍。
+## 歌词与两份易读谱
 
-- [旅行的意义：C调手势伴奏](docs/songbook/travel-is-meaningful.md) · [可导入 JSON](dist/songbook/travel-is-meaningful.json) · 72小节，主歌分解、副歌扫弦，器乐段简化编配
-- [小星星：四拍入门](docs/songbook/twinkle.md) · [可导入 JSON](dist/songbook/twinkle.json)
-- [两只老虎：八分分解](docs/songbook/frere-jacques.md) · [可导入 JSON](dist/songbook/frere-jacques.json)
-- [欢乐颂：流行扫弦](docs/songbook/ode-to-joy.md) · [可导入 JSON](dist/songbook/ode-to-joy.json)
+页面按当前演奏方式显示动作，拍头和后半拍分开；歌词放在对应小节，跨小节的句子标为接续。
 
-「听示范」自动演奏和换和弦；「跟拍练习」提供节拍器和当前动作提示，由你自己演奏。练习中的「已对上」仅表示当前和弦匹配，尚未按击弦时机打分。可导入自己的 JSON，也可下载当前谱。
+| 歌曲 | 手势谱 | 键盘谱 | 可导入数据 |
+|---|---|---|---|
+| 旅行的意义 · C调，72小节 | [双手动作](docs/songbook/travel-is-meaningful.md) | [按键动作](docs/songbook/travel-is-meaningful-keyboard.md) | [JSON](dist/songbook/travel-is-meaningful.json) |
+| 小星星 · 四拍入门 | [双手动作](docs/songbook/twinkle.md) | [按键动作](docs/songbook/twinkle-keyboard.md) | [JSON](dist/songbook/twinkle.json) |
+| 两只老虎 · 八分分解 | [双手动作](docs/songbook/frere-jacques.md) | [按键动作](docs/songbook/frere-jacques-keyboard.md) | [JSON](dist/songbook/frere-jacques.json) |
+| 欢乐颂 · 主题扫弦 | [双手动作](docs/songbook/ode-to-joy.md) | [按键动作](docs/songbook/ode-to-joy-keyboard.md) | [JSON](dist/songbook/ode-to-joy.json) |
 
-### 让其他 agent 编谱
+《旅行的意义》歌词从用户提供的谱图转录，按本C调简化编配逐句对齐。前奏和器乐段有简化，不宣称与原录音逐字同步。另三首使用公版英语、法语、德语原词，附中文译意并标明版本；译意不冒充常见的现代中文填词。
 
-仓库附带 [air-chords-score skill](skills/air-chords-score/SKILL.md)，包含格式说明、应用能力清单，以及无需第三方依赖的校验与 Markdown 渲染脚本。把 `skills/air-chords-score` 文件夹放进 agent 的 skills 目录后，可这样请求：
+## 编谱 skill
+
+[air-chords-score](skills/air-chords-score/SKILL.md) 包含歌词格式、两种操作约束、校验器和易读谱生成器。调用示例：
 
 ```text
-用 $air-chords-score 给《歌名》的指定版本写入门手势伴奏谱。
-按我给的和弦编配，输出可读 Markdown 和网页可导入 JSON，并校验。
+用 $air-chords-score 根据我提供的歌词与和弦编写这首歌的伴奏谱。
+分别给我能独立弹完整首的手势谱、键盘谱，以及可导入JSON。
 ```
 
-skill 会检查六和弦范围、拍号、每小节拍点、半拍换和弦和可弹弦号；超出应用能力时说明需要简化、转调或扩展哪些功能。来源、版本与简化方式应随谱保留。格式通过仍需检查音乐编配。
-
-## 本地运行
-
-需要 Python 3；直接双击「启动空气吉他.cmd」，或运行：
+新谱必须声明歌曲或纯音乐。歌曲必须含带起止拍点的歌词、版本和来源；纯音乐可省略歌词。旧JSON仍可导入，但新谱校验默认不会放过遗漏的歌词标记。
 
 ```text
-python run.py
+python -X utf8 skills/air-chords-score/scripts/validate_score.py path/to/song.json
+python -X utf8 skills/air-chords-score/scripts/render_score.py path/to/song.json --mode gesture --output path/to/song-gesture.md
+python -X utf8 skills/air-chords-score/scripts/render_score.py path/to/song.json --mode keyboard --output path/to/song-keyboard.md
 ```
 
-也可只起服务，再手动打开 `http://127.0.0.1:8765`：
+## 能力范围与识别调节
+
+真实吉他还包括自由按品、击勾弦、滑音、揉弦、推弦、泛音、拍弦打击等。本应用目前覆盖六个和弦的基础伴奏，详见[真实奏法与应用操作对应](docs/guitar-operations.md)。数字手势选择和弦，不识别实体吉他的按弦指法；闷音使用包络与滤波模拟。
+
+4/5指分不清时使用手势校准；迟钝时改为灵敏，误触多时改为稳健。保证手部完整入镜、光线充足，避免两手重叠。摄像头和歌词导入在浏览器本机处理，不录制或上传画面，不请求麦克风权限。输入方式和校准设置存于本机；正在演奏的短音状态不会跨页面重启保留。
+
+## 本地运行与开发
+
+需要Python 3。双击「启动空气吉他.cmd」，或运行 `python run.py`。也可运行：
 
 ```text
 python -m http.server 8765 --directory dist --bind 127.0.0.1
 ```
 
-纯 HTML / CSS / JavaScript，无 npm 运行依赖。模型、WASM、JS 和木吉他采样都已随包附带。HTTPS 或 localhost 下允许摄像头权限后可使用手势；直接以 file:// 打开会受到浏览器模块及摄像头限制。模型加载失败时仍可用键盘和鼠标。
+打开 `http://127.0.0.1:8765`。纯HTML/CSS/JavaScript，无npm运行依赖；模型、WASM和采样均随包附带。摄像头需HTTPS或localhost，勿以file://直接打开。
 
-## 识别调节与能力范围
+Node.js 18+和Python 3下运行 `npm test`，验证节拍调度、暂停继续、谱面与歌词边界、两种方式的操作能力和防重复触发。改操作或谱面能力后运行 `node tools/export-contract.mjs` 同步skill清单；示例由 `node tools/make-examples.mjs` 生成，歌词素材在 `tools/score-lyrics.mjs`。
 
-五指总被认成四指时，使用「校准手势」，依次采集四指、五指和右手握拳。右手迟钝可把灵敏度改为「灵敏」，误触多时改为「稳健」。尽量让手掌完整入镜并避免左右手重叠。识别使用三维关键点、手掌比例、角色连续跟踪和短时间投票；遮挡时保留已有和弦。
-
-当前是六个预设和弦的伴奏工具，逐弦模式使用预设和弦品位。任意品位旋律、击勾弦、滑音、揉弦、推弦、泛音、拍弦打击和弦外低音仍需扩展。闷音是音频包络与滤波模拟。
-
-## 开发与验证
-
-需要 Node.js 18+ 和 Python 3，运行 `npm test`。测试涵盖音频时钟调度、换和弦后重排、切音与捏合互斥、防重复触发、弦号、谱面格式及应用/skill 校验一致性。手势识别的实际效果仍取决于镜头、光线和个人动作。
-
-修改和弦、节奏或谱面能力后同步生成 skill 清单：
-
-```text
-node tools/export-contract.mjs
-node tools/make-examples.mjs
-python -X utf8 skills/air-chords-score/scripts/validate_score.py dist/songbook/twinkle.json
-python -X utf8 skills/air-chords-score/scripts/render_score.py dist/songbook/twinkle.json --output docs/songbook/twinkle.md
-```
-
-## 音源与依赖
-
-钢弦木吉他采样来自 FluidR3 GM；采样不可用时回退到 Karplus–Strong 拨弦合成。MediaPipe 和采样的许可、来源及必要署名见 [第三方说明](dist/THIRD_PARTY.md) 与随附许可文件。
+木吉他采样与MediaPipe许可见[第三方说明](dist/THIRD_PARTY.md)。最初交互参考用户指定的[Bilibili视频](https://www.bilibili.com/video/BV17nnr6YEjZ/)，本项目为独立实现。
