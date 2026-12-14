@@ -19,4 +19,4 @@
 - 右手统一状态机在`hand-performance.js`：全拳安静cut，四长指收拢而拇指外留+下拍chuck，外侧区域瞬时闷音；OK/V不再控音。回位方向未确认前不发声，扫腕期间取消屈指候选，真人测量与替身回归分开。
 - 手册是`dist/manual.html`，用`python -X utf8 tools/build-manual.py`生成；不得重新生成PDF。操作变更同步HTML、skill、能力清单与四首的两份可读谱。
 
-- 当前默认在线发布目标已改为GitHub Pages：https://hongjinrui.github.io/air-chords-web/ 。源码`hongjinrui/air-chords`保持私有；公开发布仓库`hongjinrui/air-chords-web`只包含`dist/`运行文件（提升到根目录）、`.nojekyll`和发布README，Pages从main根目录发布。后续网页更新需同步这个发布仓库。旧Sites身份与访问范围保留，不再默认发布到Sites，除非用户明确要求。
+- 源码与网页统一在公开仓库 `hongjinrui/air-chords`，在线地址为 https://hongjinrui.github.io/air-chords/ 。GitHub Pages 来源为 GitHub Actions；`.github/workflows/pages.yml` 检查通过后只部署 `dist/`。原 `air-chords-web` 已合入，保留为只读历史和旧入口跳转，不再同步应用副本。旧 Sites 身份与访问范围保留，不再默认发布到 Sites，除非用户明确要求。

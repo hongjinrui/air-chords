@@ -1,8 +1,10 @@
 # 空气吉他 · Air Chords
 
-[打开演奏网页 · GitHub Pages](https://hongjinrui.github.io/air-chords-web/) · [HTML操作手册](https://hongjinrui.github.io/air-chords-web/manual.html) · [开发源码（私有）](https://github.com/hongjinrui/air-chords) · [网页发布仓库（公开）](https://github.com/hongjinrui/air-chords-web)
+[打开演奏网页 · GitHub Pages](https://hongjinrui.github.io/air-chords/) · [HTML操作手册](https://hongjinrui.github.io/air-chords/manual.html) · [MIT 许可证](LICENSE) · [合并与发布说明](docs/repository-migration.md)
 
 用手势或键盘弹和弦伴奏。先选一种演奏方式，整首保持该方式。左手选择和弦，右手到拍点再发声；换和弦本身不会自动出声。
+
+本仓库统一维护应用源码、离线网页、操作手册、谱库、编谱 skill 和测试。原 `air-chords-web` 的发布历史已合入这里；旧在线入口保留迁移跳转。使用在线版无需 GPT 账号、OpenAI API 或密钥。
 
 ## 第一次怎么弹
 
@@ -92,7 +94,9 @@ python -X utf8 skills/air-chords-score/scripts/render_score.py path/to/song.json
 
 当前在线版由GitHub Pages提供HTTPS访问，不需要GPT账号、OpenAI API或密钥。识别模型、WASM、吉他采样及谱库全部随站点托管，摄像头画面在浏览器本地处理。
 
-发布仓库是`hongjinrui/air-chords-web`，Pages来源为`main`分支根目录。更新时将本项目的`dist/`内容同步到发布仓库根目录，保留`.nojekyll`、第三方许可和发布README，再提交推送。只发布网页运行文件；本仓库的Git历史、`.openai`配置及本地素材不放进网页发布仓库。源码仓库保持私有。
+统一公开仓库为 [`hongjinrui/air-chords`](https://github.com/hongjinrui/air-chords)。`.github/workflows/pages.yml` 在推送 `main` 时先运行测试，再将 `dist/` 自动部署到 GitHub Pages；拉取请求只运行检查。仓库的 Pages 发布来源设置为 **GitHub Actions**，也可在 Actions 中手动触发工作流。无需手工复制网页到另一个仓库，也无需额外配置令牌。
+
+站点地址为 <https://hongjinrui.github.io/air-chords/>，只上传 `dist/`，源码、测试、skill 与旧 Sites 配置保留在仓库中。`.openai/hosting.json` 仅记录原 Sites 项目标识，不参与 Pages 发布；本次迁移不改动该站点的访问范围。
 
 ## 本地运行与开发
 
@@ -107,3 +111,20 @@ python -m http.server 8765 --directory dist --bind 127.0.0.1
 Node.js 18+和Python 3下运行 `npm test`，验证节拍调度、暂停继续、谱面与歌词边界、两种方式的操作能力和防重复触发。改操作或谱面能力后运行 `node tools/export-contract.mjs` 同步skill清单；示例由 `node tools/make-examples.mjs` 生成，歌词素材在 `tools/score-lyrics.mjs`。
 
 木吉他采样与MediaPipe许可见[第三方说明](dist/THIRD_PARTY.md)。最初交互参考用户指定的[Bilibili视频](https://www.bilibili.com/video/BV17nnr6YEjZ/)，本项目为独立实现。
+
+## 仓库结构
+
+| 路径 | 内容 |
+|---|---|
+| `dist/` | 可直接运行和部署的网页、模型、音源及 JSON 谱库 |
+| `docs/` | 奏法说明、两种输入方式的可读谱、仓库迁移记录 |
+| `skills/air-chords-score/` | 可独立使用的编谱 skill、格式说明、校验和渲染脚本 |
+| `test/` | Node.js 测试，含 Python 谱面校验器的一致性检查 |
+| `tools/` | 手册、能力清单和示例谱生成工具 |
+| `.github/workflows/pages.yml` | 自动检查与 GitHub Pages 发布 |
+
+## 许可与贡献
+
+原创程序代码和工具采用 [MIT 许可证](LICENSE)。第三方模型、运行库和音源遵循[各自许可](dist/THIRD_PARTY.md)；歌曲、歌词与引用资料的权利归原权利人，来源和版本在各曲谱内注明，不因代码采用 MIT 而改变。请勿将代码许可证理解为歌曲或歌词的再授权。
+
+欢迎通过本仓库的 Issue 和 Pull Request 贡献。提交前运行 `npm test`；修改演奏操作或谱面能力时同步手册、skill、能力清单与示例谱。摄像头画面应始终留在浏览器本地处理。

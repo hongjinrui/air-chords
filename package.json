@@ -1,6 +1,13 @@
 {
   "name": "air-chords",
   "version": "0.6.0",
+  "description": "Local hand-gesture and keyboard guitar accompaniment, scores, and authoring tools",
+  "license": "MIT",
+  "homepage": "https://hongjinrui.github.io/air-chords/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hongjinrui/air-chords.git"
+  },
   "private": true,
   "type": "module",
   "scripts": {
