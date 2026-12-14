@@ -1,21 +1,12 @@
-# 空气吉他 · Air Chords 在线版
+# Air Chords · 已合并到统一公开仓库
 
-[打开在线演奏网页](https://hongjinrui.github.io/air-chords-web/) · [HTML图解操作手册](https://hongjinrui.github.io/air-chords-web/manual.html)
+本仓库的发布历史与网页内容已合入 **[hongjinrui/air-chords](https://github.com/hongjinrui/air-chords)**。源码、网页、操作手册、谱库、编谱 skill 和自动测试现统一在那里维护。
 
-选择手势模式或键盘模式，独立弹完整首伴奏。识别模型、WASM与吉他采样随网页托管；不需要GPT账号、OpenAI API或密钥。摄像头画面在浏览器本地处理，不上传画面，不请求麦克风。
+- [打开演奏网页](https://hongjinrui.github.io/air-chords/)
+- [HTML 操作手册](https://hongjinrui.github.io/air-chords/manual.html)
+- [合并记录与后续发布说明](https://github.com/hongjinrui/air-chords/blob/main/docs/repository-migration.md)
+- [报告问题或贡献代码](https://github.com/hongjinrui/air-chords/issues)
 
-## 开始使用
+此仓库保留为只读历史及旧网址兼容入口，不再维护应用副本。旧首页和手册会跳转到新站；原有资源与 JSON 地址保留，避免已有链接失效。
 
-1. 打开网页，选择手势或键盘。手势模式允许摄像头后按3步提示自动准备；键盘模式可直接开始。
-2. 先练4步：选C、下扫、低音、止音。和弦选择本身不自动发声。
-3. 选择歌曲，先听示范，再进入滚动跟奏。歌曲附逐句歌词，摄像头与谱同屏。
-
-默认六槽：C、Dm、Em、F、G、Am。支持自定义六槽、移调、扫弦力度、逐弦与合拨、安静止音、拍弦和闷音。详细键位及手形以HTML操作手册为准。
-
-本项目为民谣和弦伴奏工具；真人识别率与长时间舒适度仍需实际试弹。网页底部有80 BPM验收练习及记录导出。
-
-## 发布方式
-
-这是GitHub Pages的静态网页发布仓库，`main`分支根目录发布。`.nojekyll`保留静态资源原样；页面无后端依赖。后续将新版网页文件提交到根目录即可触发GitHub Pages更新。
-
-源版本：Air Chords 0.6.0。第三方模型和音源许可见[第三方说明](THIRD_PARTY.md)，原许可文本随`assets/`附带。歌曲资料与歌词版本在谱面内注明。
+历史版本的第三方许可见 [THIRD_PARTY.md](THIRD_PARTY.md) 及 `assets/` 下的原许可文件。

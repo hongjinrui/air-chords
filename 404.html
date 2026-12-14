@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="0;url=https://hongjinrui.github.io/air-chords/">
+  <link rel="canonical" href="https://hongjinrui.github.io/air-chords/">
+  <title>空气吉他 · 已迁移</title>
+  <script>
+    const suffix = location.pathname.startsWith('/air-chords-web/')
+      ? location.pathname.slice('/air-chords-web/'.length)
+      : '';
+    const target = new URL('https://hongjinrui.github.io/air-chords/');
+    target.pathname += suffix;
+    target.search = location.search;
+    target.hash = location.hash;
+    location.replace(target.href);
+  </script>
+  <style>
+    body { margin: 0; padding: 12vh 24px; background: #f3f1e8; color: #1b382b; font: 18px/1.7 system-ui, sans-serif; }
+    main { max-width: 640px; margin: auto; }
+    a { color: #1b593a; text-underline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>空气吉他已迁移</h1>
+    <p>应用、源码、手册和编谱工具现已合并到同一个公开仓库。</p>
+    <p><a id="destination" href="https://hongjinrui.github.io/air-chords/">打开新的演奏网页与手册 →</a></p>
+    <p><a href="https://github.com/hongjinrui/air-chords">查看源码与更新记录</a></p>
+  </main>
+</body>
+</html>
