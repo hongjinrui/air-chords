@@ -20,7 +20,11 @@ https://github.com/gleitz/midi-js-soundfonts
 
 https://creativecommons.org/licenses/by/3.0/
 
-Only MIDI notes 40–69 are included as extracted MP3 data; no resynthesis or re-encoding was applied.
+MIDI notes 36–90 are extracted MP3 data from the FluidR3_GM steel, nylon and electric clean banks. No re-encoding was applied. The overdrive option processes the clean bank locally. The MIDI.js license is included at assets/guitar/LICENSE.txt.
+
+- https://github.com/gleitz/midi-js-soundfonts/blob/gh-pages/FluidR3_GM/acoustic_guitar_steel-mp3.js
+- https://github.com/gleitz/midi-js-soundfonts/blob/gh-pages/FluidR3_GM/acoustic_guitar_nylon-mp3.js
+- https://github.com/gleitz/midi-js-soundfonts/blob/gh-pages/FluidR3_GM/electric_guitar_clean-mp3.js
 
 ## Reference
 

@@ -1,0 +1,447 @@
+{
+  "format": "air-chords-gesture-score",
+  "version": 1,
+  "title": "潮汐 · 六八拍摇摆",
+  "meter": "6/8",
+  "bpm": 52,
+  "key": "C",
+  "vocalMode": "instrumental",
+  "chordSlots": [
+    "C",
+    "Dm",
+    "Em",
+    "F",
+    "G",
+    "Am"
+  ],
+  "attribution": "Air Chords 原创吉他二重奏，供学习、改编与演奏。",
+  "notes": [
+    "选和弦伴奏或旋律 TAB，合奏可听另一声部。伴奏先看和弦，再看动作和实际弦号。",
+    "旋律只用 0–5 品。先弹准音高，再练记号上的装饰音。示范播放完整技法，跟奏只判起始品和弦号。"
+  ],
+  "bars": [
+    {
+      "section": "涨潮",
+      "chord": "Am",
+      "pattern": "sway-6",
+      "tab": [
+        {
+          "step": 0,
+          "string": 3,
+          "fret": 2,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 2,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "section": "涨潮",
+      "chord": "Em",
+      "pattern": "sway-bass",
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 3,
+          "duration": 3,
+          "velocity": 0.93,
+          "technique": "vibrato"
+        },
+        {
+          "step": 3,
+          "string": 1,
+          "fret": 0,
+          "duration": 1,
+          "velocity": 0.71
+        },
+        {
+          "step": 4,
+          "string": 2,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "section": "涨潮",
+      "chord": "F",
+      "pattern": "sway-6",
+      "tab": [
+        {
+          "step": 0,
+          "string": 3,
+          "fret": 2,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 2,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 1,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "section": "涨潮",
+      "chord": "C",
+      "pattern": "sway-bass",
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 0,
+          "duration": 3,
+          "velocity": 0.93
+        },
+        {
+          "step": 3,
+          "string": 2,
+          "fret": 1,
+          "duration": 3,
+          "velocity": 0.71
+        }
+      ]
+    },
+    {
+      "section": "浪尖",
+      "chord": "Dm",
+      "pattern": "sway-6",
+      "tab": [
+        {
+          "step": 0,
+          "string": 2,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 1,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 1,
+          "fret": 5,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "section": "浪尖",
+      "chord": "Am",
+      "pattern": "sway-6",
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 0,
+          "duration": 3,
+          "velocity": 0.93,
+          "technique": "hammer",
+          "to": 1
+        },
+        {
+          "step": 3,
+          "string": 2,
+          "fret": 1,
+          "duration": 1,
+          "velocity": 0.71
+        },
+        {
+          "step": 4,
+          "string": 1,
+          "fret": 5,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "section": "浪尖",
+      "chord": "G",
+      "pattern": "sway-bass",
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 1,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 2,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "section": "浪尖",
+      "chord": "C",
+      "tab": [
+        {
+          "step": 0,
+          "string": 2,
+          "fret": 1,
+          "duration": 6,
+          "velocity": 0.93,
+          "technique": "harmonic"
+        }
+      ],
+      "events": [
+        {
+          "action": "pluck",
+          "step": 0,
+          "string": "bass",
+          "velocity": 0.92
+        },
+        {
+          "action": "pluck",
+          "step": 2,
+          "strings": [
+            3,
+            2,
+            1
+          ],
+          "velocity": 0.74
+        },
+        {
+          "step": 4,
+          "action": "body"
+        }
+      ]
+    },
+    {
+      "section": "回旋",
+      "chord": "Am",
+      "pattern": "sway-6",
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 5,
+          "duration": 3,
+          "velocity": 0.93
+        },
+        {
+          "step": 3,
+          "string": 1,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.71
+        },
+        {
+          "step": 5,
+          "string": 1,
+          "fret": 0,
+          "duration": 1,
+          "velocity": 0.71
+        }
+      ]
+    },
+    {
+      "section": "回旋",
+      "chord": "Em",
+      "pattern": "sway-bass",
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 3,
+          "duration": 3,
+          "velocity": 0.93,
+          "technique": "tap"
+        },
+        {
+          "step": 3,
+          "string": 1,
+          "fret": 0,
+          "duration": 3,
+          "velocity": 0.71
+        }
+      ]
+    },
+    {
+      "section": "回旋",
+      "chord": "F",
+      "pattern": "sway-6",
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 2,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "section": "回旋",
+      "chord": "C",
+      "pattern": "sway-bass",
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 0,
+          "duration": 6,
+          "velocity": 0.93,
+          "technique": "vibrato"
+        }
+      ]
+    },
+    {
+      "section": "退潮",
+      "chord": "Dm",
+      "pattern": "sway-6",
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 1,
+          "duration": 3,
+          "velocity": 0.93
+        },
+        {
+          "step": 3,
+          "string": 2,
+          "fret": 3,
+          "duration": 1,
+          "velocity": 0.71
+        },
+        {
+          "step": 4,
+          "string": 1,
+          "fret": 5,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "section": "退潮",
+      "chord": "G",
+      "pattern": "sway-bass",
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 2,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 2,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "section": "退潮",
+      "chord": "C",
+      "pattern": "sway-6",
+      "tab": [
+        {
+          "step": 0,
+          "string": 2,
+          "fret": 1,
+          "duration": 3,
+          "velocity": 0.93
+        },
+        {
+          "step": 3,
+          "string": 3,
+          "fret": 0,
+          "duration": 3,
+          "velocity": 0.71,
+          "technique": "harmonic"
+        }
+      ]
+    },
+    {
+      "section": "退潮",
+      "chord": "C",
+      "tab": [
+        {
+          "step": 0,
+          "string": 2,
+          "fret": 1,
+          "duration": 6,
+          "velocity": 0.93
+        }
+      ],
+      "events": [
+        {
+          "action": "down",
+          "step": 0,
+          "velocity": 0.89
+        },
+        {
+          "action": "cut",
+          "step": 5
+        }
+      ]
+    }
+  ]
+}

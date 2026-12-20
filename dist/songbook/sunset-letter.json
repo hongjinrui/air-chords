@@ -1,0 +1,945 @@
+{
+  "format": "air-chords-gesture-score",
+  "version": 1,
+  "title": "晚风来信 · 指弹二重奏",
+  "meter": "4/4",
+  "bpm": 74,
+  "key": "C",
+  "vocalMode": "instrumental",
+  "chordSlots": [
+    "C",
+    "Dm7",
+    "Em",
+    "Fmaj7",
+    "G/B",
+    "Am7"
+  ],
+  "attribution": "Air Chords 原创吉他二重奏，供学习、改编与演奏。",
+  "notes": [
+    "选和弦伴奏或旋律 TAB，合奏可听另一声部。伴奏先看和弦，再看动作和实际弦号。",
+    "旋律只用 0–5 品。先弹准音高，再练记号上的装饰音。示范播放完整技法，跟奏只判起始品和弦号。"
+  ],
+  "bars": [
+    {
+      "section": "前奏",
+      "chord": "C",
+      "events": [
+        {
+          "action": "pluck",
+          "step": 0,
+          "string": "bass",
+          "velocity": 0.96
+        },
+        {
+          "action": "pluck",
+          "step": 1,
+          "string": 3,
+          "velocity": 0.61
+        },
+        {
+          "action": "pluck",
+          "step": 2,
+          "string": 2,
+          "velocity": 0.74
+        },
+        {
+          "action": "pluck",
+          "step": 3,
+          "string": 3,
+          "velocity": 0.54
+        },
+        {
+          "action": "pluck",
+          "step": 4,
+          "strings": [
+            2,
+            1
+          ],
+          "velocity": 0.86
+        },
+        {
+          "action": "pluck",
+          "step": 6,
+          "string": 3,
+          "velocity": 0.65
+        }
+      ],
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 0,
+          "duration": 4,
+          "velocity": 0.93,
+          "technique": "vibrato"
+        },
+        {
+          "step": 4,
+          "string": 1,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 6,
+          "string": 1,
+          "fret": 5,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "section": "前奏",
+      "chord": "G/B",
+      "events": [
+        {
+          "action": "pluck",
+          "step": 0,
+          "string": "bass",
+          "velocity": 0.92
+        },
+        {
+          "action": "pluck",
+          "step": 2,
+          "strings": [
+            3,
+            2,
+            1
+          ],
+          "velocity": 0.74
+        },
+        {
+          "action": "pluck",
+          "step": 4,
+          "string": "bass",
+          "velocity": 0.74
+        },
+        {
+          "action": "pluck",
+          "step": 5,
+          "string": 3,
+          "velocity": 0.57
+        },
+        {
+          "action": "pluck",
+          "step": 6,
+          "string": 2,
+          "velocity": 0.74
+        },
+        {
+          "action": "pluck",
+          "step": 7,
+          "string": 3,
+          "velocity": 0.58
+        }
+      ],
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 3,
+          "duration": 4,
+          "velocity": 0.93,
+          "technique": "slide",
+          "to": 5
+        },
+        {
+          "step": 4,
+          "string": 2,
+          "fret": 3,
+          "duration": 4,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "section": "前奏",
+      "chord": "Am7",
+      "events": [
+        {
+          "action": "pluck",
+          "step": 0,
+          "string": "bass",
+          "velocity": 0.96
+        },
+        {
+          "action": "pluck",
+          "step": 1,
+          "string": 3,
+          "velocity": 0.61
+        },
+        {
+          "action": "pluck",
+          "step": 2,
+          "string": 2,
+          "velocity": 0.74
+        },
+        {
+          "action": "pluck",
+          "step": 3,
+          "string": 3,
+          "velocity": 0.54
+        },
+        {
+          "action": "pluck",
+          "step": 4,
+          "strings": [
+            2,
+            1
+          ],
+          "velocity": 0.86
+        },
+        {
+          "action": "pluck",
+          "step": 6,
+          "string": 3,
+          "velocity": 0.65
+        }
+      ],
+      "tab": [
+        {
+          "step": 0,
+          "string": 2,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.93,
+          "technique": "hammer",
+          "to": 3
+        },
+        {
+          "step": 2,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 1,
+          "fret": 5,
+          "duration": 4,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "section": "前奏",
+      "chord": "Em",
+      "events": [
+        {
+          "action": "pluck",
+          "step": 0,
+          "string": "bass",
+          "velocity": 0.92
+        },
+        {
+          "action": "pluck",
+          "step": 2,
+          "strings": [
+            3,
+            2,
+            1
+          ],
+          "velocity": 0.74
+        },
+        {
+          "action": "pluck",
+          "step": 4,
+          "string": "bass",
+          "velocity": 0.74
+        },
+        {
+          "action": "pluck",
+          "step": 5,
+          "string": 3,
+          "velocity": 0.57
+        },
+        {
+          "action": "pluck",
+          "step": 6,
+          "string": 2,
+          "velocity": 0.74
+        },
+        {
+          "action": "pluck",
+          "step": 7,
+          "string": 3,
+          "velocity": 0.58
+        }
+      ],
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.93,
+          "technique": "pull",
+          "to": 0
+        },
+        {
+          "step": 2,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 2,
+          "fret": 0,
+          "duration": 4,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "section": "问答",
+      "chord": "Fmaj7",
+      "events": [
+        {
+          "action": "pluck",
+          "step": 0,
+          "string": "bass",
+          "velocity": 0.96
+        },
+        {
+          "action": "pluck",
+          "step": 1,
+          "string": 3,
+          "velocity": 0.61
+        },
+        {
+          "action": "pluck",
+          "step": 2,
+          "string": 2,
+          "velocity": 0.74
+        },
+        {
+          "action": "pluck",
+          "step": 3,
+          "string": 3,
+          "velocity": 0.54
+        },
+        {
+          "action": "pluck",
+          "step": 4,
+          "strings": [
+            2,
+            1
+          ],
+          "velocity": 0.86
+        },
+        {
+          "action": "pluck",
+          "step": 6,
+          "string": 3,
+          "velocity": 0.65
+        }
+      ],
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 5,
+          "duration": 4,
+          "velocity": 0.93
+        },
+        {
+          "step": 4,
+          "string": 1,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 6,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "section": "问答",
+      "chord": "C",
+      "events": [
+        {
+          "action": "pluck",
+          "step": 0,
+          "string": "bass",
+          "velocity": 0.92
+        },
+        {
+          "action": "pluck",
+          "step": 2,
+          "strings": [
+            3,
+            2,
+            1
+          ],
+          "velocity": 0.74
+        },
+        {
+          "action": "pluck",
+          "step": 4,
+          "string": "bass",
+          "velocity": 0.74
+        },
+        {
+          "action": "pluck",
+          "step": 5,
+          "string": 3,
+          "velocity": 0.57
+        },
+        {
+          "action": "pluck",
+          "step": 6,
+          "string": 2,
+          "velocity": 0.74
+        },
+        {
+          "action": "pluck",
+          "step": 7,
+          "string": 3,
+          "velocity": 0.58
+        }
+      ],
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 3,
+          "duration": 4,
+          "velocity": 0.93,
+          "technique": "vibrato"
+        },
+        {
+          "step": 4,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 6,
+          "string": 2,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "section": "问答",
+      "chord": "Dm7",
+      "events": [
+        {
+          "action": "pluck",
+          "step": 0,
+          "string": "bass",
+          "velocity": 0.96
+        },
+        {
+          "action": "pluck",
+          "step": 1,
+          "string": 3,
+          "velocity": 0.61
+        },
+        {
+          "action": "pluck",
+          "step": 2,
+          "string": 2,
+          "velocity": 0.74
+        },
+        {
+          "action": "pluck",
+          "step": 3,
+          "string": 3,
+          "velocity": 0.54
+        },
+        {
+          "action": "pluck",
+          "step": 4,
+          "strings": [
+            2,
+            1
+          ],
+          "velocity": 0.86
+        },
+        {
+          "action": "pluck",
+          "step": 6,
+          "string": 3,
+          "velocity": 0.65
+        }
+      ],
+      "tab": [
+        {
+          "step": 0,
+          "string": 2,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.93,
+          "technique": "slide",
+          "to": 5
+        },
+        {
+          "step": 2,
+          "string": 1,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 1,
+          "fret": 5,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 6,
+          "string": 1,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "section": "问答",
+      "chord": "G/B",
+      "events": [
+        {
+          "action": "down",
+          "palmMute": true,
+          "step": 0,
+          "accent": true
+        },
+        {
+          "action": "down",
+          "step": 2,
+          "palmMute": true,
+          "velocity": 0.56
+        },
+        {
+          "action": "down",
+          "step": 4,
+          "palmMute": true
+        }
+      ],
+      "tab": [
+        {
+          "step": 0,
+          "string": 2,
+          "fret": 3,
+          "duration": 8,
+          "velocity": 0.93
+        }
+      ]
+    },
+    {
+      "section": "展开",
+      "chord": "Am7",
+      "events": [
+        {
+          "action": "down",
+          "step": 0,
+          "accent": true
+        },
+        {
+          "action": "chuck",
+          "step": 2
+        },
+        {
+          "action": "up",
+          "step": 3,
+          "velocity": 0.52
+        },
+        {
+          "action": "down",
+          "step": 4,
+          "velocity": 0.78
+        },
+        {
+          "action": "up",
+          "step": 7,
+          "velocity": 0.62
+        }
+      ],
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 5,
+          "duration": 2,
+          "velocity": 0.93,
+          "technique": "bend",
+          "to": 6
+        },
+        {
+          "step": 2,
+          "string": 1,
+          "fret": 5,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 1,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 6,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "section": "展开",
+      "chord": "Em",
+      "pattern": "pop-8",
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 3,
+          "duration": 4,
+          "velocity": 0.93
+        },
+        {
+          "step": 4,
+          "string": 2,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 6,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "section": "展开",
+      "chord": "Fmaj7",
+      "events": [
+        {
+          "action": "down",
+          "step": 0,
+          "accent": true
+        },
+        {
+          "action": "chuck",
+          "step": 2
+        },
+        {
+          "action": "up",
+          "step": 3,
+          "velocity": 0.52
+        },
+        {
+          "action": "down",
+          "step": 4,
+          "velocity": 0.78
+        },
+        {
+          "action": "up",
+          "step": 7,
+          "velocity": 0.62
+        }
+      ],
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.93,
+          "technique": "pull",
+          "to": 0
+        },
+        {
+          "step": 2,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 2,
+          "fret": 1,
+          "duration": 4,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "section": "展开",
+      "chord": "C",
+      "pattern": "pop-8",
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 3,
+          "duration": 4,
+          "velocity": 0.93,
+          "technique": "vibrato"
+        },
+        {
+          "step": 4,
+          "string": 1,
+          "fret": 0,
+          "duration": 4,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "section": "尾声",
+      "chord": "Dm7",
+      "events": [
+        {
+          "action": "pluck",
+          "step": 0,
+          "string": "bass",
+          "velocity": 0.92
+        },
+        {
+          "action": "pluck",
+          "step": 2,
+          "strings": [
+            3,
+            2,
+            1
+          ],
+          "velocity": 0.74
+        },
+        {
+          "action": "pluck",
+          "step": 4,
+          "string": "bass",
+          "velocity": 0.74
+        },
+        {
+          "action": "pluck",
+          "step": 5,
+          "string": 3,
+          "velocity": 0.57
+        },
+        {
+          "action": "pluck",
+          "step": 6,
+          "string": 2,
+          "velocity": 0.74
+        },
+        {
+          "action": "pluck",
+          "step": 7,
+          "string": 3,
+          "velocity": 0.58
+        }
+      ],
+      "tab": [
+        {
+          "step": 0,
+          "string": 2,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 1,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 1,
+          "fret": 5,
+          "duration": 4,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "section": "尾声",
+      "chord": "G/B",
+      "events": [
+        {
+          "action": "pluck",
+          "step": 0,
+          "string": "bass",
+          "velocity": 0.96
+        },
+        {
+          "action": "pluck",
+          "step": 1,
+          "string": 3,
+          "velocity": 0.61
+        },
+        {
+          "action": "pluck",
+          "step": 2,
+          "string": 2,
+          "velocity": 0.74
+        },
+        {
+          "action": "pluck",
+          "step": 3,
+          "string": 3,
+          "velocity": 0.54
+        },
+        {
+          "action": "pluck",
+          "step": 4,
+          "strings": [
+            2,
+            1
+          ],
+          "velocity": 0.86
+        },
+        {
+          "action": "pluck",
+          "step": 6,
+          "string": 3,
+          "velocity": 0.65
+        }
+      ],
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 1,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 2,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 6,
+          "string": 2,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83,
+          "technique": "hammer",
+          "to": 1
+        }
+      ]
+    },
+    {
+      "section": "尾声",
+      "chord": "C",
+      "events": [
+        {
+          "action": "pluck",
+          "step": 0,
+          "string": "bass",
+          "velocity": 0.96
+        },
+        {
+          "action": "pluck",
+          "step": 1,
+          "string": 3,
+          "velocity": 0.61
+        },
+        {
+          "action": "pluck",
+          "step": 2,
+          "string": 2,
+          "velocity": 0.74
+        },
+        {
+          "action": "pluck",
+          "step": 3,
+          "string": 3,
+          "velocity": 0.54
+        },
+        {
+          "action": "pluck",
+          "step": 4,
+          "strings": [
+            2,
+            1
+          ],
+          "velocity": 0.86
+        },
+        {
+          "action": "pluck",
+          "step": 6,
+          "string": 3,
+          "velocity": 0.65
+        }
+      ],
+      "tab": [
+        {
+          "step": 0,
+          "string": 2,
+          "fret": 1,
+          "duration": 4,
+          "velocity": 0.93
+        },
+        {
+          "step": 4,
+          "string": 3,
+          "fret": 0,
+          "duration": 4,
+          "velocity": 0.83,
+          "technique": "harmonic"
+        }
+      ]
+    },
+    {
+      "section": "尾声",
+      "chord": "C",
+      "events": [
+        {
+          "action": "down",
+          "step": 0,
+          "velocity": 0.88
+        },
+        {
+          "action": "cut",
+          "step": 7
+        }
+      ],
+      "tab": [
+        {
+          "step": 0,
+          "string": 2,
+          "fret": 1,
+          "duration": 8,
+          "velocity": 0.93,
+          "technique": "vibrato"
+        }
+      ]
+    }
+  ]
+}

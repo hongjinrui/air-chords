@@ -1,4 +1,4 @@
 interface:
-  display_name: "空气吉他手势谱"
-  short_description: "编写带歌词和拍点的歌曲伴奏谱，分别生成独立手势谱、键盘谱与可导入数据"
-  default_prompt: "使用 $air-chords-score 为我指定的歌曲制作带歌词对齐的伴奏谱（纯音乐除外），分别输出能独立弹完整首的手势谱、键盘谱和 JSON，并校验。"
+  display_name: "Air Chords 吉他转谱"
+  short_description: "从和弦、歌词、MusicXML 与 TAB 制作能跟手势和键盘弹奏的双声部谱"
+  default_prompt: "用 $air-chords-score 转换我提供的曲谱，保留旋律、伴奏与歌词，检查换手时间，交付网页 JSON 以及手势和键盘各自的 HTML 与 Markdown。"

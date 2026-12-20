@@ -1,7 +1,7 @@
 {
   "name": "air-chords",
-  "version": "0.6.0",
-  "description": "Local hand-gesture and keyboard guitar accompaniment, scores, and authoring tools",
+  "version": "1.0.0",
+  "description": "Offline camera, keyboard and touch guitar with playable melody, duet scores and lessons",
   "license": "MIT",
   "homepage": "https://hongjinrui.github.io/air-chords/",
   "repository": {
@@ -12,7 +12,10 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
+    "test:browser": "node tools/browser-check.mjs",
     "start": "python run.py",
+    "package": "python -X utf8 tools/pack.py",
+    "songs": "node tools/make-examples.mjs && python -X utf8 tools/render-songs.py",
     "export-contract": "node tools/export-contract.mjs"
   }
 }

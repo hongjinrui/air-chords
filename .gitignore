@@ -3,6 +3,7 @@
 node_modules/
 .openai/*.local.json
 *.tar.gz
+/Air-Chords.html
 work/
 __pycache__/
 *.pyc

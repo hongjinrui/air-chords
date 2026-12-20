@@ -1,18 +1,58 @@
 [
   {
+    "file": "sunset-letter.json",
+    "title": "晚风来信 · 指弹二重奏",
+    "bpm": 74,
+    "meter": "4/4",
+    "tab": true,
+    "vocalMode": "instrumental"
+  },
+  {
     "file": "travel-is-meaningful.json",
-    "title": "旅行的意义 · C调手势伴奏"
+    "title": "旅行的意义 · C调手势伴奏",
+    "bpm": 68,
+    "meter": "4/4",
+    "tab": false,
+    "vocalMode": "vocal"
   },
   {
     "file": "twinkle.json",
-    "title": "小星星 · 四拍入门伴奏"
+    "title": "小星星 · 四拍入门伴奏",
+    "bpm": 72,
+    "meter": "4/4",
+    "tab": true,
+    "vocalMode": "vocal"
   },
   {
     "file": "frere-jacques.json",
-    "title": "两只老虎 · 八分分解伴奏"
+    "title": "两只老虎 · 八分分解伴奏",
+    "bpm": 64,
+    "meter": "4/4",
+    "tab": true,
+    "vocalMode": "vocal"
   },
   {
     "file": "ode-to-joy.json",
-    "title": "欢乐颂 · 主题流行扫弦伴奏"
+    "title": "欢乐颂 · 主题流行扫弦伴奏",
+    "bpm": 66,
+    "meter": "4/4",
+    "tab": true,
+    "vocalMode": "vocal"
+  },
+  {
+    "file": "tide.json",
+    "title": "潮汐 · 六八拍摇摆",
+    "bpm": 52,
+    "meter": "6/8",
+    "tab": true,
+    "vocalMode": "instrumental"
+  },
+  {
+    "file": "paper-boat.json",
+    "title": "纸船 · 三拍圆舞曲",
+    "bpm": 78,
+    "meter": "3/4",
+    "tab": true,
+    "vocalMode": "instrumental"
   }
 ]

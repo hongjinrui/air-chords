@@ -1,0 +1,618 @@
+{
+  "format": "air-chords-gesture-score",
+  "version": 1,
+  "title": "纸船 · 三拍圆舞曲",
+  "meter": "3/4",
+  "bpm": 78,
+  "key": "C",
+  "vocalMode": "instrumental",
+  "chordSlots": [
+    "C",
+    "Dm",
+    "Em",
+    "F",
+    "G",
+    "Am"
+  ],
+  "attribution": "Air Chords 原创吉他二重奏，供学习、改编与演奏。",
+  "notes": [
+    "选和弦伴奏或旋律 TAB，合奏可听另一声部。伴奏先看和弦，再看动作和实际弦号。",
+    "旋律只用 0–5 品。先弹准音高，再练记号上的装饰音。示范播放完整技法，跟奏只判起始品和弦号。"
+  ],
+  "bars": [
+    {
+      "section": "起舞",
+      "chord": "C",
+      "pattern": "waltz-3",
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.93,
+          "technique": "vibrato"
+        },
+        {
+          "step": 2,
+          "string": 1,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 2,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "section": "起舞",
+      "chord": "G",
+      "pattern": "waltz-3",
+      "tab": [
+        {
+          "step": 0,
+          "string": 2,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 2,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 3,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "section": "起舞",
+      "chord": "Am",
+      "tab": [
+        {
+          "step": 0,
+          "string": 3,
+          "fret": 2,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 2,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ],
+      "events": [
+        {
+          "action": "pluck",
+          "step": 0,
+          "string": "bass",
+          "velocity": 0.86
+        },
+        {
+          "action": "pluck",
+          "step": 1,
+          "string": 3,
+          "velocity": 0.46
+        },
+        {
+          "action": "pluck",
+          "step": 2,
+          "string": 2,
+          "velocity": 0.74
+        },
+        {
+          "action": "pluck",
+          "step": 3,
+          "string": 1,
+          "velocity": 0.55
+        },
+        {
+          "action": "pluck",
+          "step": 4,
+          "strings": [
+            3,
+            2
+          ],
+          "velocity": 0.67
+        }
+      ]
+    },
+    {
+      "section": "起舞",
+      "chord": "Em",
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 3,
+          "duration": 3,
+          "velocity": 0.93
+        },
+        {
+          "step": 3,
+          "string": 1,
+          "fret": 0,
+          "duration": 3,
+          "velocity": 0.71
+        }
+      ],
+      "events": [
+        {
+          "action": "down",
+          "step": 0,
+          "accent": true
+        },
+        {
+          "action": "up",
+          "step": 2,
+          "velocity": 0.53
+        },
+        {
+          "action": "chuck",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "section": "转身",
+      "chord": "F",
+      "pattern": "waltz-3",
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 2,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "section": "转身",
+      "chord": "C",
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 2,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ],
+      "events": [
+        {
+          "action": "pluck",
+          "step": 0,
+          "string": "bass",
+          "velocity": 0.86
+        },
+        {
+          "action": "pluck",
+          "step": 1,
+          "string": 3,
+          "velocity": 0.46
+        },
+        {
+          "action": "pluck",
+          "step": 2,
+          "string": 2,
+          "velocity": 0.74
+        },
+        {
+          "action": "pluck",
+          "step": 3,
+          "string": 1,
+          "velocity": 0.55
+        },
+        {
+          "action": "pluck",
+          "step": 4,
+          "strings": [
+            3,
+            2
+          ],
+          "velocity": 0.67
+        }
+      ]
+    },
+    {
+      "section": "转身",
+      "chord": "Dm",
+      "pattern": "waltz-3",
+      "tab": [
+        {
+          "step": 0,
+          "string": 2,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 1,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 1,
+          "fret": 5,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "section": "转身",
+      "chord": "G",
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 3,
+          "duration": 6,
+          "velocity": 0.93
+        }
+      ],
+      "events": [
+        {
+          "action": "down",
+          "step": 0,
+          "accent": true
+        },
+        {
+          "action": "up",
+          "step": 2,
+          "velocity": 0.53
+        },
+        {
+          "action": "body",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "section": "变奏",
+      "chord": "C",
+      "pattern": "waltz-3",
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 0,
+          "duration": 3,
+          "velocity": 0.93,
+          "technique": "slide",
+          "to": 3
+        },
+        {
+          "step": 3,
+          "string": 1,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.71
+        },
+        {
+          "step": 5,
+          "string": 1,
+          "fret": 5,
+          "duration": 1,
+          "velocity": 0.71
+        }
+      ]
+    },
+    {
+      "section": "变奏",
+      "chord": "G",
+      "pattern": "waltz-3",
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 2,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 2,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "section": "变奏",
+      "chord": "Am",
+      "tab": [
+        {
+          "step": 0,
+          "string": 2,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 1,
+          "fret": 5,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ],
+      "events": [
+        {
+          "action": "pluck",
+          "step": 0,
+          "string": "bass",
+          "velocity": 0.86
+        },
+        {
+          "action": "pluck",
+          "step": 1,
+          "string": 3,
+          "velocity": 0.46
+        },
+        {
+          "action": "pluck",
+          "step": 2,
+          "string": 2,
+          "velocity": 0.74
+        },
+        {
+          "action": "pluck",
+          "step": 3,
+          "string": 1,
+          "velocity": 0.55
+        },
+        {
+          "action": "pluck",
+          "step": 4,
+          "strings": [
+            3,
+            2
+          ],
+          "velocity": 0.67
+        }
+      ]
+    },
+    {
+      "section": "变奏",
+      "chord": "Em",
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 3,
+          "duration": 6,
+          "velocity": 0.93
+        }
+      ],
+      "events": [
+        {
+          "action": "down",
+          "step": 0,
+          "accent": true
+        },
+        {
+          "action": "up",
+          "step": 2,
+          "velocity": 0.53
+        },
+        {
+          "action": "chuck",
+          "step": 4
+        }
+      ]
+    },
+    {
+      "section": "收束",
+      "chord": "F",
+      "pattern": "waltz-3",
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 5,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 1,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 2,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "section": "收束",
+      "chord": "G",
+      "tab": [
+        {
+          "step": 0,
+          "string": 2,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 2,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 3,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ],
+      "events": [
+        {
+          "action": "pluck",
+          "step": 0,
+          "string": "bass",
+          "velocity": 0.86
+        },
+        {
+          "action": "pluck",
+          "step": 1,
+          "string": 3,
+          "velocity": 0.46
+        },
+        {
+          "action": "pluck",
+          "step": 2,
+          "string": 2,
+          "velocity": 0.74
+        },
+        {
+          "action": "pluck",
+          "step": 3,
+          "string": 1,
+          "velocity": 0.55
+        },
+        {
+          "action": "pluck",
+          "step": 4,
+          "strings": [
+            3,
+            2
+          ],
+          "velocity": 0.67
+        }
+      ]
+    },
+    {
+      "section": "收束",
+      "chord": "C",
+      "pattern": "waltz-3",
+      "tab": [
+        {
+          "step": 0,
+          "string": 2,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 1,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "section": "收束",
+      "chord": "C",
+      "tab": [
+        {
+          "step": 0,
+          "string": 2,
+          "fret": 1,
+          "duration": 6,
+          "velocity": 0.93,
+          "technique": "harmonic"
+        }
+      ],
+      "events": [
+        {
+          "action": "down",
+          "step": 0,
+          "velocity": 0.89
+        },
+        {
+          "action": "cut",
+          "step": 5
+        }
+      ]
+    }
+  ]
+}

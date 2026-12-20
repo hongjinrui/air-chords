@@ -10,88 +10,548 @@
   "notes": [
     "附公版德语原词与中文译意；人声唱旋律，右手弹主题的简化扫弦伴奏。",
     "先把节奏念成“下、空、下上、空上、下上”，再开始换和弦。",
-    "可先在上方选择“四拍入门”熟悉和弦，再练本谱的流行八分。"
+    "可先在上方选择“四拍入门”熟悉和弦，再练本谱的流行八分。",
+    "可选旋律 TAB 练主题。数字是品位，0 为空弦。合奏时另一声部由网页演奏，关掉合奏可单独听或练自己的声部。"
   ],
   "bars": [
     {
       "chord": "C",
       "pattern": "pop-8",
-      "section": "A"
+      "section": "A",
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 1,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 6,
+          "string": 1,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
     },
     {
       "chord": "G",
       "pattern": "pop-8",
-      "section": "A"
+      "section": "A",
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 1,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 6,
+          "string": 2,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
     },
     {
       "chord": "C",
       "pattern": "pop-8",
-      "section": "A"
+      "section": "A",
+      "tab": [
+        {
+          "step": 0,
+          "string": 2,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 2,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 2,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 6,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
     },
     {
       "chord": "G",
       "pattern": "pop-8",
-      "section": "A"
+      "section": "A",
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 0,
+          "duration": 3,
+          "velocity": 0.93
+        },
+        {
+          "step": 3,
+          "string": 2,
+          "fret": 3,
+          "duration": 1,
+          "velocity": 0.71
+        },
+        {
+          "step": 4,
+          "string": 2,
+          "fret": 3,
+          "duration": 4,
+          "velocity": 0.83
+        }
+      ]
     },
     {
       "chord": "C",
       "pattern": "pop-8",
-      "section": "A 变化"
+      "section": "A 变化",
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 1,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 6,
+          "string": 1,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
     },
     {
       "chord": "G",
       "pattern": "pop-8",
-      "section": "A 变化"
+      "section": "A 变化",
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 1,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 6,
+          "string": 2,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
     },
     {
       "chord": "C",
       "pattern": "pop-8",
-      "section": "A 变化"
+      "section": "A 变化",
+      "tab": [
+        {
+          "step": 0,
+          "string": 2,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 2,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 2,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 6,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
     },
     {
       "chord": "C",
       "pattern": "pop-8",
-      "section": "A 变化"
+      "section": "A 变化",
+      "tab": [
+        {
+          "step": 0,
+          "string": 2,
+          "fret": 3,
+          "duration": 3,
+          "velocity": 0.93
+        },
+        {
+          "step": 3,
+          "string": 2,
+          "fret": 1,
+          "duration": 1,
+          "velocity": 0.71
+        },
+        {
+          "step": 4,
+          "string": 2,
+          "fret": 1,
+          "duration": 4,
+          "velocity": 0.83
+        }
+      ]
     },
     {
       "chord": "G",
       "pattern": "pop-8",
-      "section": "B"
+      "section": "B",
+      "tab": [
+        {
+          "step": 0,
+          "string": 2,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 2,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 6,
+          "string": 2,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
     },
     {
       "chord": "C",
       "pattern": "pop-8",
-      "section": "B"
+      "section": "B",
+      "tab": [
+        {
+          "step": 0,
+          "string": 2,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 1,
+          "fret": 0,
+          "duration": 1,
+          "velocity": 0.83
+        },
+        {
+          "step": 3,
+          "string": 1,
+          "fret": 1,
+          "duration": 1,
+          "velocity": 0.71
+        },
+        {
+          "step": 4,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 6,
+          "string": 2,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
     },
     {
       "chord": "G",
       "pattern": "pop-8",
-      "section": "B"
+      "section": "B",
+      "tab": [
+        {
+          "step": 0,
+          "string": 2,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 1,
+          "fret": 0,
+          "duration": 1,
+          "velocity": 0.83
+        },
+        {
+          "step": 3,
+          "string": 1,
+          "fret": 1,
+          "duration": 1,
+          "velocity": 0.71
+        },
+        {
+          "step": 4,
+          "string": 2,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 6,
+          "string": 2,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
     },
     {
       "chord": "G",
       "pattern": "pop-8",
-      "section": "B"
+      "section": "B",
+      "tab": [
+        {
+          "step": 0,
+          "string": 2,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 3,
+          "fret": 0,
+          "duration": 6,
+          "velocity": 0.83
+        }
+      ]
     },
     {
       "chord": "C",
       "pattern": "pop-8",
-      "section": "收尾"
+      "section": "收尾",
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 1,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 6,
+          "string": 1,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
     },
     {
       "chord": "G",
       "pattern": "pop-8",
-      "section": "收尾"
+      "section": "收尾",
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 1,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 6,
+          "string": 2,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
     },
     {
       "chord": "G",
       "pattern": "pop-8",
-      "section": "收尾"
+      "section": "收尾",
+      "tab": [
+        {
+          "step": 0,
+          "string": 2,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 2,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 2,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 6,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
     },
     {
       "chord": "C",
       "pattern": "pop-8",
-      "section": "收尾"
+      "section": "收尾",
+      "tab": [
+        {
+          "step": 0,
+          "string": 2,
+          "fret": 3,
+          "duration": 3,
+          "velocity": 0.93
+        },
+        {
+          "step": 3,
+          "string": 2,
+          "fret": 1,
+          "duration": 1,
+          "velocity": 0.71
+        },
+        {
+          "step": 4,
+          "string": 2,
+          "fret": 1,
+          "duration": 4,
+          "velocity": 0.83
+        }
+      ]
     }
   ],
   "vocalMode": "vocal",
@@ -166,5 +626,6 @@
         "translation": "在你温柔双翼的守护下"
       }
     ]
-  }
+  },
+  "key": "C"
 }

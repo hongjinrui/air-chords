@@ -10,51 +10,231 @@
   "notes": [
     "可唱附带的公版法语原词，右手弹八分分解伴奏；中文行是译意。",
     "“拨低”在 C 和弦弹第5弦，在 G 和弦弹第6弦。",
-    "最后两小节：第1拍 C，第2拍 G，第3拍回到 C；先慢速练换和弦。"
+    "最后两小节：第1拍 C，第2拍 G，第3拍回到 C；先慢速练换和弦。",
+    "可选旋律 TAB 练主题。数字是品位，0 为空弦。合奏时另一声部由网页演奏，关掉合奏可单独听或练自己的声部。"
   ],
   "bars": [
     {
       "chord": "C",
       "pattern": "arp-8",
-      "section": "A"
-    },
-    {
-      "chord": "C",
-      "pattern": "arp-8",
-      "section": "A"
-    },
-    {
-      "chord": "C",
-      "pattern": "arp-8",
-      "section": "B"
-    },
-    {
-      "chord": "C",
-      "pattern": "arp-8",
-      "section": "B"
-    },
-    {
-      "chord": "C",
-      "pattern": "arp-8",
-      "section": "C"
-    },
-    {
-      "chord": "C",
-      "pattern": "arp-8",
-      "section": "C"
-    },
-    {
-      "chord": "C",
-      "pattern": "arp-8",
-      "section": "收尾",
-      "changes": [
+      "section": "A",
+      "tab": [
+        {
+          "step": 0,
+          "string": 2,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.93
+        },
         {
           "step": 2,
-          "chord": "G"
+          "string": 2,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.83
         },
         {
           "step": 4,
-          "chord": "C"
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 6,
+          "string": 2,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "chord": "C",
+      "pattern": "arp-8",
+      "section": "A",
+      "tab": [
+        {
+          "step": 0,
+          "string": 2,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 2,
+          "fret": 3,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 6,
+          "string": 2,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "chord": "C",
+      "pattern": "arp-8",
+      "section": "B",
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 1,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 1,
+          "fret": 3,
+          "duration": 4,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "chord": "C",
+      "pattern": "arp-8",
+      "section": "B",
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 1,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 1,
+          "fret": 3,
+          "duration": 4,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "chord": "C",
+      "pattern": "arp-8",
+      "section": "C",
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 3,
+          "duration": 1,
+          "velocity": 0.93
+        },
+        {
+          "step": 1,
+          "string": 1,
+          "fret": 5,
+          "duration": 1,
+          "velocity": 0.71
+        },
+        {
+          "step": 2,
+          "string": 1,
+          "fret": 3,
+          "duration": 1,
+          "velocity": 0.83
+        },
+        {
+          "step": 3,
+          "string": 1,
+          "fret": 1,
+          "duration": 1,
+          "velocity": 0.71
+        },
+        {
+          "step": 4,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 6,
+          "string": 2,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "chord": "C",
+      "pattern": "arp-8",
+      "section": "C",
+      "tab": [
+        {
+          "step": 0,
+          "string": 1,
+          "fret": 3,
+          "duration": 1,
+          "velocity": 0.93
+        },
+        {
+          "step": 1,
+          "string": 1,
+          "fret": 5,
+          "duration": 1,
+          "velocity": 0.71
+        },
+        {
+          "step": 2,
+          "string": 1,
+          "fret": 3,
+          "duration": 1,
+          "velocity": 0.83
+        },
+        {
+          "step": 3,
+          "string": 1,
+          "fret": 1,
+          "duration": 1,
+          "velocity": 0.71
+        },
+        {
+          "step": 4,
+          "string": 1,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 6,
+          "string": 2,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.83
         }
       ]
     },
@@ -70,6 +250,67 @@
         {
           "step": 4,
           "chord": "C"
+        }
+      ],
+      "tab": [
+        {
+          "step": 0,
+          "string": 2,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 3,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 2,
+          "fret": 1,
+          "duration": 4,
+          "velocity": 0.83
+        }
+      ]
+    },
+    {
+      "chord": "C",
+      "pattern": "arp-8",
+      "section": "收尾",
+      "changes": [
+        {
+          "step": 2,
+          "chord": "G"
+        },
+        {
+          "step": 4,
+          "chord": "C"
+        }
+      ],
+      "tab": [
+        {
+          "step": 0,
+          "string": 2,
+          "fret": 1,
+          "duration": 2,
+          "velocity": 0.93
+        },
+        {
+          "step": 2,
+          "string": 3,
+          "fret": 0,
+          "duration": 2,
+          "velocity": 0.83
+        },
+        {
+          "step": 4,
+          "string": 2,
+          "fret": 1,
+          "duration": 4,
+          "velocity": 0.83
         }
       ]
     }
@@ -146,5 +387,6 @@
         "translation": "叮，当，咚"
       }
     ]
-  }
+  },
+  "key": "C"
 }
